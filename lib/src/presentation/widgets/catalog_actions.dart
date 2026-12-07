@@ -9,6 +9,7 @@ import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/lidarr_add_sheet.dart';
 import 'package:optional_features/lidarr.dart';
 import 'package:responsive_builder/responsive_builder.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 export 'package:jplayer/src/domain/providers/lidarr_provider.dart'
     show LidarrAlbumTarget, LidarrArtistTarget, LidarrTarget;
@@ -153,8 +154,8 @@ class AddToLidarrButton extends ConsumerWidget {
                     EdgeInsets.symmetric(horizontal: 8),
                   ),
                 ),
-            child: const Tooltip(
-              message: 'Search again',
+            child: Tooltip(
+              message: S.current.searchAgain,
               child: Icon(Icons.refresh, size: 16),
             ),
           ),
@@ -191,11 +192,11 @@ class AddToLidarrButton extends ConsumerWidget {
         actions: [
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(S.current.cancel),
           ),
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Search'),
+            child: Text(S.current.search),
           ),
         ],
       ),

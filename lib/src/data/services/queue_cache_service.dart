@@ -38,7 +38,7 @@ class QueueCacheService {
     MediaServerClient client, {
     StreamPreference preference = StreamPreference.original,
   }) async {
-    if (song.isRadioStream) return null;
+    if (song.isRadioStream || song.isYouTubeTrack) return null;
     try {
       final resolved = await client.resolveStreamSource(
         song,

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/src/domain/providers/listenbrainz_account_provider.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/listenbrainz_connect_form.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class ListenBrainzSettings extends ConsumerWidget {
   const ListenBrainzSettings({super.key});
@@ -45,7 +46,7 @@ class ListenBrainzSettings extends ConsumerWidget {
               ref.read(listenBrainzAccountProvider.notifier).disconnect(),
             ),
             style: _buttonStyle,
-            child: const Text('Disconnect'),
+            child: Text(S.current.disconnect),
           ),
         ],
       ),
@@ -73,7 +74,7 @@ class ListenBrainzSettings extends ConsumerWidget {
                 : () => _openConnectForm(context),
             style: _buttonStyle,
             icon: const Icon(Icons.link),
-            label: const Text('Connect ListenBrainz'),
+            label: Text(S.current.connectListenBrainz),
           ),
         ],
       ),

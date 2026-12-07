@@ -19,6 +19,7 @@ import 'package:jplayer/src/presentation/widgets/shimmer.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 enum TvPlaylistSource { playlist, likedSongs, onRepeat, generated }
 
@@ -182,7 +183,7 @@ class _TvPlaylistPageState extends ConsumerState<TvPlaylistPage> {
       details: _details(),
       actions: [
         TvButton(
-          label: 'Play',
+          label: S.current.play,
           icon: Icons.play_arrow_rounded,
           primary: true,
           autofocus: true,
@@ -190,7 +191,7 @@ class _TvPlaylistPageState extends ConsumerState<TvPlaylistPage> {
           onSelect: () => unawaited(_playAll()),
         ),
         TvButton(
-          label: 'Shuffle',
+          label: S.current.shuffle,
           icon: Icons.shuffle_rounded,
           onSelect: _songs.isEmpty ? null : () => unawaited(_shuffleAll()),
         ),

@@ -4,6 +4,7 @@ import 'package:jplayer/src/core/enums/enums.dart';
 import 'package:jplayer/src/domain/providers/providers.dart';
 import 'package:jplayer/src/presentation/pages/settings/settings_controls.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class PlayerSettings extends ConsumerWidget {
   const PlayerSettings({super.key});
@@ -58,16 +59,16 @@ class PlayerSettings extends ConsumerWidget {
       spacing: 4,
       children: [
         const SettingsGroupHeader('Playback'),
-        const SettingCheckbox(
+        SettingCheckbox(
           setting: AppSetting.infinitePlayback,
-          label: 'Infinite playback',
+          label: S.current.infinitePlayback,
         ),
         const SettingNote(
           'When the queue is about to end, adds songs similar to what '
           'you have been playing. Paused while repeat is on.',
         ),
         SettingsEnumDropdown<VolumeNormalization>(
-          label: 'Volume normalization',
+          label: S.current.volumeNormalization,
           setting: AppSetting.volumeNormalization,
           value: volumeNormalizationProvider,
           options: _normalizationLabels,
@@ -81,13 +82,13 @@ class PlayerSettings extends ConsumerWidget {
         if (device.isMobile) ...[
           const SettingsGroupHeader('Landscape player'),
           SettingsEnumDropdown<KeepScreenOn>(
-            label: 'Keep the screen on',
+            label: S.current.keepScreenOn,
             setting: AppSetting.keepScreenOn,
             value: keepScreenOnProvider,
             options: _keepScreenOnLabels,
           ),
           SettingsEnumDropdown<AnimationSpeed>(
-            label: 'Animation speed',
+            label: S.current.animationSpeed,
             setting: AppSetting.animationSpeed,
             value: animationSpeedProvider,
             options: _animationSpeedLabels,
@@ -95,47 +96,47 @@ class PlayerSettings extends ConsumerWidget {
         ] else ...[
           const SettingsGroupHeader('Studio Mode'),
           if (supportsWindowFullscreen)
-            const SettingCheckbox(
+            SettingCheckbox(
               setting: AppSetting.studioModeFullscreen,
-              label: 'Make player full screen when Studio Mode enabled',
+              label: S.current.fullScreenStudioMode,
             ),
-          const SettingCheckbox(
+          SettingCheckbox(
             setting: AppSetting.studioModeVideoCovers,
-            label: 'Use video covers when available',
+            label: S.current.useVideoCovers,
           ),
-          const SettingCheckbox(
+          SettingCheckbox(
             setting: AppSetting.studioModePinnedControls,
-            label: 'Always show controls',
+            label: S.current.alwaysShowControls,
           ),
-          const SettingCheckbox(
+          SettingCheckbox(
             setting: AppSetting.studioModeCoverOverVideo,
-            label: 'Show cover art over video background',
+            label: S.current.showCoverOverVideo,
           ),
-          const SettingCheckbox(
+          SettingCheckbox(
             setting: AppSetting.studioModeRememberLyrics,
-            label: 'Remember lyrics mode',
+            label: S.current.rememberLyricsMode,
           ),
           SettingsEnumDropdown<StudioBackground>(
-            label: 'Background',
+            label: S.current.background,
             setting: AppSetting.studioModeBackground,
             value: studioBackgroundProvider,
             options: _studioBackgroundLabels,
           ),
           SettingsEnumDropdown<StudioLyricsPlacement>(
-            label: 'Show lyrics',
+            label: S.current.showLyrics,
             setting: AppSetting.studioModeLyricsPlacement,
             value: studioLyricsPlacementProvider,
             options: _studioLyricsLabels,
           ),
           SettingsEnumDropdown<AnimationSpeed>(
-            label: 'Animation speed',
+            label: S.current.animationSpeed,
             setting: AppSetting.animationSpeed,
             value: animationSpeedProvider,
             options: _animationSpeedLabels,
           ),
           if (supportsKeepScreenOn) ...[
             SettingsEnumDropdown<KeepScreenOn>(
-              label: 'Keep the screen on',
+              label: S.current.keepScreenOn,
               setting: AppSetting.keepScreenOn,
               value: keepScreenOnProvider,
               options: _keepScreenOnLabels,
@@ -145,13 +146,13 @@ class PlayerSettings extends ConsumerWidget {
         ],
         const SettingsGroupHeader('Lyrics'),
         SettingsEnumDropdown<LyricsAlignment>(
-          label: 'Lyrics text alignment',
+          label: S.current.lyricsTextAlignment,
           setting: AppSetting.lyricsAlignment,
           value: lyricsAlignmentProvider,
           options: _lyricsAlignmentLabels,
         ),
         SettingSlider(
-          label: 'Lyrics text size',
+          label: S.current.lyricsTextSize,
           setting: AppSetting.lyricsTextSize,
           value: lyricsTextSizeProvider,
           min: lyricsTextSizeMin,
@@ -160,14 +161,14 @@ class PlayerSettings extends ConsumerWidget {
           suffix: '%',
         ),
         SettingsEnumDropdown<LyricsBlur>(
-          label: 'Blur of other lines',
+          label: S.current.blurOfOtherLines,
           setting: AppSetting.lyricsBlur,
           value: lyricsBlurProvider,
           options: _lyricsBlurLabels,
         ),
-        const SettingCheckbox(
+        SettingCheckbox(
           setting: AppSetting.lrclibLyrics,
-          label: 'Find missing lyrics on LRCLIB',
+          label: S.current.findMissingLyricsLrclib,
         ),
         const SettingNote(
           'When your server has no lyrics for a song, looks '

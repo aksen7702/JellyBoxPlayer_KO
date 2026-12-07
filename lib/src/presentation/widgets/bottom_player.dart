@@ -27,6 +27,7 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:jplayer/src/presentation/widgets/volume_control.dart';
 import 'package:responsive_builder/responsive_builder.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 const _sheetHorizontalPadding = 30.0;
 
@@ -720,7 +721,7 @@ class _BottomPlayerState extends ConsumerState<BottomPlayer>
     if (saved) return;
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('This action needs a connection')),
+        SnackBar(content: Text(S.current.actionNeedsConnection)),
       );
     }
     throw StateError('Rating not saved');
@@ -730,7 +731,7 @@ class _BottomPlayerState extends ConsumerState<BottomPlayer>
     final saved = await ref.read(barControlsProvider).toggleFavourite(song);
     if (!saved && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('This action needs a connection')),
+        SnackBar(content: Text(S.current.actionNeedsConnection)),
       );
     }
   }
@@ -857,7 +858,7 @@ class _BottomPlayerState extends ConsumerState<BottomPlayer>
     },
     color: _theme.colorScheme.onPrimary,
     iconSize: _barIconSize,
-    tooltip: 'Studio mode',
+    tooltip: S.current.studioMode,
     icon: const Icon(Icons.fullscreen),
   );
 

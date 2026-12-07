@@ -15,6 +15,7 @@ import 'package:jplayer/src/presentation/widgets/shimmer.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvLibraryPage extends ConsumerStatefulWidget {
   const TvLibraryPage({super.key});
@@ -54,10 +55,10 @@ class _TvLibraryPageState extends ConsumerState<TvLibraryPage> {
           children: [
             Row(
               children: [
-                const Text('Choose a library', style: TvTokens.title),
+                Text(S.current.chooseALibrary, style: TvTokens.title),
                 const Spacer(),
                 TvButton(
-                  label: 'Sign out',
+                  label: S.current.signOut,
                   icon: JPlayer.log_out,
                   onSelect: () =>
                       unawaited(ref.read(authProvider.notifier).logout()),
@@ -73,9 +74,8 @@ class _TvLibraryPageState extends ConsumerState<TvLibraryPage> {
                     return _loading();
                   }
                   if (list.isEmpty) {
-                    return const Center(
-                      child: Text(
-                        'No music libraries found on this server',
+                    return Center(
+                      child: Text(S.current.noMusicLibrariesFound,
                         style: TvTokens.body,
                       ),
                     );

@@ -19,6 +19,7 @@ import 'package:jplayer/src/presentation/widgets/shimmer.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/current_server_id_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvBrowsePage extends ConsumerStatefulWidget {
   const TvBrowsePage({super.key});
@@ -429,14 +430,14 @@ class _TvBrowsePageState extends ConsumerState<TvBrowsePage> {
                 onLongSelect: (item) => _options(item, fromSearch: true),
               ),
           if (songs.valueOrNull?.items.isNotEmpty ?? false) ...[
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(
                 TvTokens.pagePaddingH,
                 0,
                 TvTokens.pagePaddingH,
                 8,
               ),
-              child: Text('Songs', style: TvTokens.sectionTitle),
+              child: Text(S.current.songs, style: TvTokens.sectionTitle),
             ),
             FocusTraversalGroup(
               child: Padding(
@@ -495,8 +496,7 @@ class _SortDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Sort by',
+            Text(S.current.sortBy,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 14),

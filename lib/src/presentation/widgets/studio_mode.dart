@@ -32,6 +32,7 @@ import 'package:jplayer/src/presentation/widgets/studio_tuning_panel.dart';
 import 'package:jplayer/src/providers/color_scheme_provider.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:window_manager/window_manager.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class StudioMode extends ConsumerWidget {
   const StudioMode({super.key});
@@ -410,7 +411,7 @@ class _StudioModeViewState extends ConsumerState<_StudioModeView> {
                             onPressed: _toggleTuning,
                             color: Colors.white,
                             iconSize: 24,
-                            tooltip: 'Flow tuning',
+                            tooltip: S.current.flowTuning,
                             isSelected: ref.watch(studioTuningPanelProvider),
                             icon: const Icon(Icons.tune),
                           ),
@@ -422,7 +423,7 @@ class _StudioModeViewState extends ConsumerState<_StudioModeView> {
                           onPressed: _close,
                           color: Colors.white,
                           iconSize: 24,
-                          tooltip: 'Exit studio mode',
+                          tooltip: S.current.exitStudioMode,
                           icon: const Icon(Icons.fullscreen_exit),
                         ),
                       ],

@@ -8,6 +8,7 @@ import 'package:jplayer/src/domain/providers/current_user_provider.dart';
 import 'package:jplayer/src/presentation/widgets/app_checkbox.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/labeled_text_field.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class CreatePlaylistForm extends ConsumerStatefulWidget {
   const CreatePlaylistForm({
@@ -77,7 +78,7 @@ class _CreatePlaylistFormState extends ConsumerState<CreatePlaylistForm> {
           const SizedBox(height: 16),
           LabeledTextField(
             controller: _nameController,
-            placeholder: 'Playlist name',
+            placeholder: S.current.playlistName,
             keyboardType: TextInputType.text,
             textInputAction: TextInputAction.done,
             autofocus: true,
@@ -95,7 +96,7 @@ class _CreatePlaylistFormState extends ConsumerState<CreatePlaylistForm> {
             alignment: AlignmentDirectional.centerStart,
             child: AppCheckbox(
               value: _isPublic,
-              label: const Text('Is public'),
+              label: Text(S.current.isPublic),
               onChanged: (value) => setState(() => _isPublic = value),
             ),
           ),

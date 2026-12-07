@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/src/data/backend/remote_access.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
 import 'package:jplayer/src/providers/server_addresses_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class PluginNoticeBanner extends ConsumerWidget {
   const PluginNoticeBanner({required this.notice, super.key});
@@ -39,7 +40,7 @@ class PluginNoticeBanner extends ConsumerWidget {
                 ),
               ),
               HoverIconButton(
-                tooltip: 'Dismiss',
+                tooltip: S.current.dismiss,
                 style: const ButtonStyle(visualDensity: VisualDensity.compact),
                 iconSize: 16,
                 color: foreground,

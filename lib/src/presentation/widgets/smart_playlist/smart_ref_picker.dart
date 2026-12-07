@@ -7,6 +7,7 @@ import 'package:jplayer/src/presentation/widgets/app_checkbox.dart';
 import 'package:jplayer/src/presentation/widgets/app_text_input.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/smart_playlist/smart_modal_theme.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 typedef RefSearch = Future<List<RuleRef>> Function(String query);
 
@@ -128,8 +129,7 @@ class _SmartRefPickerState extends State<SmartRefPicker> {
                     )
                   : shown.isEmpty
                   ? Center(
-                      child: Text(
-                        'Nothing found.',
+                      child: Text(S.current.nothingFound,
                         style: TextStyle(color: colors.secondaryText),
                       ),
                     )
@@ -154,13 +154,13 @@ class _SmartRefPickerState extends State<SmartRefPicker> {
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
                   style: ModalFormActions.buttonStyle(context),
-                  child: const Text('Cancel'),
+                  child: Text(S.current.cancel),
                 ),
                 const SizedBox(width: 8),
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(_selected),
                   style: ModalFormActions.buttonStyle(context, primary: true),
-                  child: const Text('Done'),
+                  child: Text(S.current.done),
                 ),
               ],
             ),

@@ -7,6 +7,7 @@ import 'package:jplayer/src/domain/providers/lastfm_account_provider.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/labeled_text_field.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class LastFmConnectForm extends ConsumerStatefulWidget {
   const LastFmConnectForm({
@@ -113,8 +114,8 @@ class _LastFmConnectFormState extends ConsumerState<LastFmConnectForm> {
             const SizedBox(height: 12),
             LabeledTextField(
               controller: _apiSecretController,
-              label: 'Shared secret',
-              placeholder: 'Shared secret',
+              label: S.current.sharedSecret,
+              placeholder: S.current.sharedSecret,
               obscureText: true,
               textInputAction: TextInputAction.done,
             ),

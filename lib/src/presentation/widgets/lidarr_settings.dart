@@ -7,6 +7,7 @@ import 'package:jplayer/src/domain/providers/lidarr_provider.dart';
 import 'package:jplayer/src/presentation/widgets/app_checkbox.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/lidarr_connect_form.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class LidarrSettings extends ConsumerWidget {
   const LidarrSettings({super.key});
@@ -52,7 +53,7 @@ class LidarrSettings extends ConsumerWidget {
                   ref.read(lidarrAccountProvider.notifier).disconnect(),
                 ),
                 style: _buttonStyle,
-                child: const Text('Disconnect'),
+                child: Text(S.current.disconnect),
               ),
             ],
           ),
@@ -60,7 +61,7 @@ class LidarrSettings extends ConsumerWidget {
           AppCheckbox(
             padding: const EdgeInsets.fromLTRB(9, 8, 12, 8),
             value: ref.watch(settingProvider(AppSetting.lidarrSearchOnAdd)),
-            label: const Text('Let Lidarr search for new additions'),
+            label: Text(S.current.letLidarrSearch),
             onChanged: (value) => ref
                 .read(appSettingsProvider.notifier)
                 .setEnabled(AppSetting.lidarrSearchOnAdd, value: value),
@@ -91,7 +92,7 @@ class LidarrSettings extends ConsumerWidget {
                 : () => _openConnectForm(context),
             style: _buttonStyle,
             icon: const Icon(Icons.link),
-            label: const Text('Connect Lidarr'),
+            label: Text(S.current.connectLidarr),
           ),
         ],
       ),
@@ -118,7 +119,7 @@ class _PlacementSettings extends ConsumerWidget {
       ),
       _ => Padding(
         padding: const EdgeInsets.only(left: 12, top: 4),
-        child: Text('Reading Lidarr settings…', style: TextStyle(color: muted)),
+        child: Text(S.current.readingLidarrSettings, style: TextStyle(color: muted)),
       ),
     };
   }
@@ -130,7 +131,7 @@ class _PlacementSettings extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _SettingRow<String>(
-          label: 'Root folder',
+          label: S.current.rootFolder,
           value: placement?.rootFolder.path ?? '',
           options: {
             for (final folder in options.rootFolders) folder.path: folder.label,
@@ -139,7 +140,7 @@ class _PlacementSettings extends ConsumerWidget {
               settings.setValue(AppSetting.lidarrRootFolder, value),
         ),
         _SettingRow<int>(
-          label: 'Quality profile',
+          label: S.current.qualityProfile,
           value: placement?.qualityProfile?.id ?? 0,
           options: {
             for (final profile in options.qualityProfiles)
@@ -149,7 +150,7 @@ class _PlacementSettings extends ConsumerWidget {
               settings.setValue(AppSetting.lidarrQualityProfile, '$value'),
         ),
         _SettingRow<int>(
-          label: 'Metadata profile',
+          label: S.current.metadataProfile,
           value: placement?.metadataProfile?.id ?? 0,
           options: {
             for (final profile in options.metadataProfiles)

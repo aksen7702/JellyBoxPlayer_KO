@@ -13,6 +13,7 @@ import 'package:jplayer/src/presentation/utils/smart_rule_labels.dart';
 import 'package:jplayer/src/presentation/widgets/app_dropdown.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
 import 'package:jplayer/src/presentation/widgets/smart_playlist/smart_rule_rows.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class SmartPlaylistBar extends ConsumerWidget {
   const SmartPlaylistBar({
@@ -89,7 +90,7 @@ class SmartPlaylistBar extends ConsumerWidget {
               ),
             ),
             HoverIconButton(
-              tooltip: 'Refresh now',
+              tooltip: S.current.refreshNow,
               style: smartCompactButton,
               onPressed: refreshing ? null : onRefresh,
               icon: refreshing
@@ -100,21 +101,21 @@ class SmartPlaylistBar extends ConsumerWidget {
                   : const Icon(Icons.refresh),
             ),
             HoverIconButton(
-              tooltip: 'Save as playlist',
+              tooltip: S.current.saveAsPlaylist,
               style: smartCompactButton,
               onPressed: () =>
                   unawaited(saveSmartAsPlaylist(context, ref, playlist.id)),
               icon: const Icon(Icons.playlist_add),
             ),
             HoverIconButton(
-              tooltip: 'Edit rules',
+              tooltip: S.current.editRules,
               style: smartCompactButton,
               onPressed: () =>
                   unawaited(editSmartPlaylist(context, ref, playlist.id)),
               icon: const Icon(Icons.tune),
             ),
             HoverIconButton(
-              tooltip: 'Delete smart playlist',
+              tooltip: S.current.deleteSmartPlaylist,
               style: smartCompactButton,
               onPressed: () =>
                   unawaited(deleteSmartPlaylist(context, ref, playlist.item)),
@@ -164,7 +165,7 @@ class _FrozenDownloadNote extends ConsumerWidget {
           onPressed: () => unawaited(
             ref.read(downloadManagerProvider).deletePlaylist(playlistId),
           ),
-          child: const Text('Remove download'),
+          child: Text(S.current.removeDownload),
         ),
       ],
     );

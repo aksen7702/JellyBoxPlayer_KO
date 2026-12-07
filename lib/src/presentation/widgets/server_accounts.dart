@@ -14,6 +14,7 @@ import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/providers/accounts_provider.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
 import 'package:jplayer/src/providers/current_server_id_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 Future<void> showServerSwitcher(BuildContext context) => showFormModal<void>(
   context,
@@ -113,12 +114,12 @@ Future<void> confirmRemoveAccount(
       actions: [
         AdaptiveDialogAction(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(S.current.cancel),
         ),
         AdaptiveDialogAction(
           onPressed: () => Navigator.of(context).pop(true),
           isDestructiveAction: true,
-          child: const Text('Log out'),
+          child: Text(S.current.logOut),
         ),
       ],
     ),
@@ -188,7 +189,7 @@ class _AccountRow extends StatelessWidget {
             if (onRemove case final remove?)
               IconButton(
                 onPressed: remove,
-                tooltip: 'Log out of this server',
+                tooltip: S.current.logOutOfThisServer,
                 visualDensity: VisualDensity.compact,
                 iconSize: 18,
                 icon: Icon(Icons.logout, color: muted),

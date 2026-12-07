@@ -27,6 +27,7 @@ import 'package:jplayer/src/providers/color_scheme_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 const List<DeviceOrientation> _portraitOrientations = [
   DeviceOrientation.portraitUp,
@@ -411,7 +412,7 @@ class _LandscapePlayerViewState extends ConsumerState<_LandscapePlayerView> {
         ref.read(landscapePlayerCollapsedProvider.notifier).state = true,
     color: _foreground,
     iconSize: 28,
-    tooltip: 'Close player',
+    tooltip: S.current.closePlayer,
     icon: const Icon(Icons.keyboard_arrow_down),
   );
 

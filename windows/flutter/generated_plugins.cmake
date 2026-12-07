@@ -9,11 +9,11 @@ list(APPEND FLUTTER_PLUGIN_LIST
   flutter_udid
   flutter_volume_controller
   media_kit_libs_windows_video
-  media_kit_video
   screen_retriever_windows
   sentry_flutter
-  share_plus
   url_launcher_windows
+  share_plus
+  media_kit_video
   window_manager
 )
 

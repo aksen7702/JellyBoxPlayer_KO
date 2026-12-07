@@ -16,6 +16,7 @@ import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/current_server_type_provider.dart';
 import 'package:jplayer/src/providers/server_addresses_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 Future<void> connectJellyboxCloud(BuildContext context) async {
   final signedIn = await showFormModal<bool>(
@@ -40,9 +41,8 @@ class JellyboxCloudSettings extends ConsumerWidget {
       ref.read(cloudProvider.notifier).track(const {'k': 'resync'}),
     );
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Syncing everything again. This can take a minute.',
+      SnackBar(
+        content: Text(S.current.syncingEverythingNotice,
         ),
       ),
     );
@@ -73,7 +73,7 @@ class JellyboxCloudSettings extends ConsumerWidget {
             ),
             style: _buttonStyle,
             icon: const Icon(Icons.tv_outlined),
-            label: const Text('Link a TV'),
+            label: Text(S.current.linkATv),
           ),
         if (account != null)
           const SettingCheckbox(
@@ -87,14 +87,14 @@ class JellyboxCloudSettings extends ConsumerWidget {
             onPressed: () => _resync(context, ref),
             style: _buttonStyle,
             icon: const Icon(Icons.sync),
-            label: const Text('Sync everything again'),
+            label: Text(S.current.syncEverythingAgain),
           ),
         const _ServerConnectionRow(),
         TextButton.icon(
           onPressed: () => unawaited(LinkPrivacySheet.show(context)),
           style: _buttonStyle,
           icon: const Icon(Icons.privacy_tip_outlined),
-          label: const Text('What Link sees'),
+          label: Text(S.current.whatLinkSees),
         ),
       ],
     );
@@ -165,8 +165,7 @@ class _ServerConnectionRow extends ConsumerWidget {
                     mode: LaunchMode.externalApplication,
                   ),
                 ),
-                child: Text(
-                  'Set up the JellyBox Relay plugin',
+                child: Text(S.current.setupRelayPlugin,
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.3,

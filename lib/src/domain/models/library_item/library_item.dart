@@ -60,6 +60,15 @@ abstract class LibraryItem with _$LibraryItem {
 
   bool get isRadioStream => kind == ItemKind.song && radioStreamUrl != null;
 
+  bool get isYouTubeTrack =>
+      id.startsWith('yt:') || externalIds.containsKey('youtubeVideoId');
+
+  String? get youtubeVideoId =>
+      externalIds['youtubeVideoId'] ??
+      (id.startsWith('yt:') ? id.substring(3) : null);
+
+  String? get youtubeThumbUrl => externalIds['youtubeThumbUrl'];
+
   List<ArtistRef> get effectiveArtists =>
       artists.isNotEmpty ? artists : albumArtists;
 

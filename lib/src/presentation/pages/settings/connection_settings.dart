@@ -10,6 +10,7 @@ import 'package:jplayer/src/presentation/pages/settings/settings_controls.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
 import 'package:jplayer/src/providers/network_type_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class ConnectionSettings extends ConsumerWidget {
   const ConnectionSettings({super.key});
@@ -61,9 +62,9 @@ class ConnectionSettings extends ConsumerWidget {
           const JellyboxCloudSettings(),
           const _DeviceNameRow(),
           if (ref.watch(cloudProvider).account == null)
-            const SettingCheckbox(
+            SettingCheckbox(
               setting: AppSetting.hideContinuityInCastPicker,
-              label: 'Hide continuity from cast selector',
+              label: S.current.hideContinuityFromCast,
             ),
           if (!device.isDesktop)
             const SettingCheckbox(
@@ -74,9 +75,9 @@ class ConnectionSettings extends ConsumerWidget {
             ),
         ],
         const SettingsGroupHeader('Network'),
-        const SettingCheckbox(
+        SettingCheckbox(
           setting: AppSetting.offlineModeToggle,
-          label: 'Show offline mode toggle',
+          label: S.current.showOfflineModeToggle,
         ),
         const SettingNote(
           'Adds a button on the home page that stops all '
@@ -93,7 +94,7 @@ class ConnectionSettings extends ConsumerWidget {
         ),
         if (deviceHasCellular)
           SettingsEnumDropdown<StreamQuality>(
-            label: 'Streaming quality on cellular',
+            label: S.current.streamingQualityCellular,
             setting: AppSetting.streamQualityCellular,
             value: streamQualityCellularProvider,
             options: _streamQualityLabels,
@@ -104,7 +105,7 @@ class ConnectionSettings extends ConsumerWidget {
         ),
         const SettingsGroupHeader('Cache'),
         SettingsEnumDropdown<ForwardCacheLimit>(
-          label: 'Cache limit',
+          label: S.current.cacheLimit,
           setting: AppSetting.forwardCacheLimit,
           value: forwardCacheLimitProvider,
           options: _forwardCacheLabels,
@@ -112,7 +113,7 @@ class ConnectionSettings extends ConsumerWidget {
         ),
         if (ref.watch(forwardCacheLimitProvider).isEnabled)
           SettingsEnumDropdown<ForwardCacheWindow>(
-            label: 'Cache ahead',
+            label: S.current.cacheAhead,
             setting: AppSetting.forwardCacheWindow,
             value: forwardCacheWindowProvider,
             options: _forwardCacheWindowLabels,
@@ -121,11 +122,11 @@ class ConnectionSettings extends ConsumerWidget {
           onPressed: () => _onClearImageCachePressed(context),
           style: settingsButtonStyle(),
           icon: const Icon(Icons.image_not_supported_outlined),
-          label: const Text('Clear image cache'),
+          label: Text(S.current.clearImageCache),
         ),
         const SettingsGroupHeader('Downloads'),
         SettingsEnumDropdown<StreamQuality>(
-          label: 'Download quality',
+          label: S.current.downloadQuality,
           setting: AppSetting.downloadQuality,
           value: downloadQualityProvider,
           options: _streamQualityLabels,
@@ -135,9 +136,9 @@ class ConnectionSettings extends ConsumerWidget {
           'before they are saved. Applies to new downloads only.',
         ),
         if (deviceHasCellular) ...[
-          const SettingCheckbox(
+          SettingCheckbox(
             setting: AppSetting.downloadSyncOnCellular,
-            label: 'Update downloaded playlists on cellular',
+            label: S.current.updateDownloadsOnCellular,
           ),
           const SettingNote(
             'Downloaded playlists follow your server: new songs '
@@ -147,7 +148,7 @@ class ConnectionSettings extends ConsumerWidget {
         ],
         const SettingsGroupHeader('Sync'),
         SettingsEnumDropdown<ContentUpdateInterval>(
-          label: 'Content update interval',
+          label: S.current.contentUpdateInterval,
           setting: AppSetting.contentUpdateInterval,
           value: contentUpdateIntervalProvider,
           options: _contentUpdateLabels,
@@ -167,7 +168,7 @@ class ConnectionSettings extends ConsumerWidget {
     padding: EdgeInsets.zero,
     constraints: const BoxConstraints.tightFor(width: 30, height: 30),
     visualDensity: VisualDensity.compact,
-    tooltip: 'Empty cache',
+    tooltip: S.current.emptyCache,
     color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.7),
   );
 
@@ -175,20 +176,19 @@ class ConnectionSettings extends ConsumerWidget {
     final confirmed = await showAppDialog<bool>(
       context,
       builder: (context) => AlertDialog.adaptive(
-        title: const Text('Empty the cache?', textAlign: TextAlign.center),
-        content: const Text(
-          'Tracks cached ahead for offline playback will be deleted.',
+        title: Text(S.current.emptyCacheConfirm, textAlign: TextAlign.center),
+        content: Text(S.current.cachedTracksDeleteWarning,
           textAlign: TextAlign.center,
         ),
         actions: [
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('No'),
+            child: Text(S.current.no),
           ),
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(true),
             isDestructiveAction: true,
-            child: const Text('Yes'),
+            child: Text(S.current.yes),
           ),
         ],
       ),
@@ -196,30 +196,28 @@ class ConnectionSettings extends ConsumerWidget {
     if (confirmed != true || !context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     await ref.read(forwardCacheProvider.notifier).purge();
-    messenger.showSnackBar(const SnackBar(content: Text('Cache emptied')));
+    messenger.showSnackBar(SnackBar(content: Text(S.current.cacheEmptied)));
   }
 
   Future<void> _onClearImageCachePressed(BuildContext context) async {
     final confirmed = await showAppDialog<bool>(
       context,
       builder: (context) => AlertDialog.adaptive(
-        title: const Text(
-          'Clear the image cache?',
+        title: Text(S.current.clearImageCacheConfirm,
           textAlign: TextAlign.center,
         ),
-        content: const Text(
-          'Artwork will be downloaded again from your server as you browse.',
+        content: Text(S.current.artworkRedownloadNotice,
           textAlign: TextAlign.center,
         ),
         actions: [
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('No'),
+            child: Text(S.current.no),
           ),
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(true),
             isDestructiveAction: true,
-            child: const Text('Yes'),
+            child: Text(S.current.yes),
           ),
         ],
       ),
@@ -231,7 +229,7 @@ class ConnectionSettings extends ConsumerWidget {
       ..clear()
       ..clearLiveImages();
     messenger.showSnackBar(
-      const SnackBar(content: Text('Image cache cleared')),
+      SnackBar(content: Text(S.current.imageCacheCleared)),
     );
   }
 
@@ -242,10 +240,10 @@ class ConnectionSettings extends ConsumerWidget {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              const SnackBar(content: Text('Home page refreshed')),
+              SnackBar(content: Text(S.current.homePageRefreshed)),
             );
         },
-        tooltip: 'Refresh now',
+        tooltip: S.current.refreshNow,
         iconSize: 20,
         color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.7),
         icon: const Icon(Icons.refresh),
@@ -286,7 +284,7 @@ class _DeviceNameRow extends ConsumerWidget {
                   height: 30,
                 ),
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Rename this device',
+                tooltip: S.current.renameThisDevice,
                 color: Theme.of(
                   context,
                 ).colorScheme.onPrimary.withValues(alpha: 0.7),
@@ -295,8 +293,7 @@ class _DeviceNameRow extends ConsumerWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(left: 26),
-            child: Text(
-              'Name of this device in the continuity device picker.',
+            child: Text(S.current.deviceNameHelper,
               style: TextStyle(fontSize: 12, height: 1.3, color: muted),
             ),
           ),

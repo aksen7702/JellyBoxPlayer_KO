@@ -308,4 +308,13 @@ class ScreenFactory {
       child: SupportPage(),
     );
   }
+
+  Page<void> youtubePage(
+    BuildContext context,
+    GoRouterState router,
+  ) {
+    return const CupertinoPage(
+      child: YouTubePlaylistsPage(),
+    );
+  }
 }

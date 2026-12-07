@@ -15,6 +15,7 @@ import 'package:jplayer/src/presentation/widgets/hover_zoom.dart';
 import 'package:jplayer/src/presentation/widgets/pinned_item_actions.dart';
 import 'package:jplayer/src/providers/color_scheme_provider.dart';
 import 'package:updatify_flutter/updatify_flutter.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 const _columns = 3;
 const _gridSpacing = 12.0;
@@ -101,7 +102,7 @@ class _PinnedItemsButtonState extends ConsumerState<PinnedItemsButton> {
       child: HoverZoom(
         builder: (context, hovered) => IconButton(
           onPressed: _dropdown.toggle,
-          tooltip: 'Pinned',
+          tooltip: S.current.pinned,
           padding: EdgeInsets.zero,
           constraints: BoxConstraints.tight(Size.square(widget.tapSize)),
           style: IconButton.styleFrom(
@@ -268,13 +269,13 @@ class _PinnedCardState extends ConsumerState<_PinnedCard> {
           ContextMenuAction(
             entry: ContextMenuEntry.play,
             icon: const Icon(Icons.play_arrow),
-            label: const Text('Play'),
+            label: Text(S.current.play),
             run: _play,
           ),
           ContextMenuAction(
             entry: ContextMenuEntry.pin,
             icon: const Icon(Icons.push_pin_outlined),
-            label: const Text('Unpin from home'),
+            label: Text(S.current.unpinFromHome),
             run: () => pins.unpin(_pin.itemId),
           ),
         ],

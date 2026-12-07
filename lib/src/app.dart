@@ -37,6 +37,8 @@ import 'package:jplayer/src/presentation/widgets/playback_keyboard_shortcuts.dar
 import 'package:jplayer/src/presentation/widgets/volume_hud.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
 import 'package:jplayer/src/providers/base_url_provider.dart';
+import 'package:jplayer/src/providers/guest_mode_provider.dart';
+import 'package:jplayer/src/providers/locale_provider.dart';
 import 'package:jplayer/src/providers/player_provider.dart';
 import 'package:jplayer/src/screen_factory.dart';
 import 'package:window_manager/window_manager.dart';
@@ -316,6 +318,11 @@ class _AppState extends ConsumerState<App>
                         ),
                       ],
                     ),
+                    GoRoute(
+                      path: Routes.homeYoutube.path,
+                      name: Routes.homeYoutube.name,
+                      pageBuilder: widget.screenFactory.youtubePage,
+                    ),
                   ],
                 ),
               ],
@@ -366,6 +373,11 @@ class _AppState extends ConsumerState<App>
                       path: Routes.searchResults.path,
                       name: Routes.searchResults.name,
                       pageBuilder: widget.screenFactory.searchResultsPage,
+                    ),
+                    GoRoute(
+                      path: Routes.youtube.path,
+                      name: Routes.youtube.name,
+                      pageBuilder: widget.screenFactory.youtubePage,
                     ),
                   ],
                 ),
@@ -425,14 +437,18 @@ class _AppState extends ConsumerState<App>
       ],
       redirect: (context, router) async {
         final authenticated = _authState.value;
+        final guestMode = ref.read(guestModeProvider);
         final location = router.matchedLocation;
         final loginRoute = Routes.login.path;
-        if (authenticated == null) return '/'; // If auth state is unknown
-        if (!authenticated && location != loginRoute) return loginRoute;
-        if (authenticated && (location == loginRoute || location == '/')) {
+        if (authenticated == null && !guestMode) return '/';
+        final canEnter = (authenticated ?? false) || guestMode;
+        if (!canEnter && location != loginRoute) return loginRoute;
+        if (canEnter && (location == loginRoute || location == '/')) {
           final initialRoute = widget.initialRoute ?? '/';
           if (initialRoute != '/' && initialRoute != loginRoute) {
             return initialRoute;
+          } else if (!(authenticated ?? false) && guestMode) {
+            return Routes.home.path;
           } else if (_selectedLibrary != null) {
             return switch (ref.read(defaultStartPageProvider)) {
               StartPage.home => Routes.home.path,
@@ -452,6 +468,10 @@ class _AppState extends ConsumerState<App>
   @override
   Widget build(BuildContext context) {
     ref
+      ..listen(guestModeProvider, (previous, next) {
+        _authState.value = _authState.value;
+        _router.refresh();
+      })
       ..listen(authProvider, (previous, next) {
         if (next.hasError) {
           _authState.value = false;
@@ -488,6 +508,7 @@ class _AppState extends ConsumerState<App>
         tv: TvMode.isTv,
       ),
       debugShowCheckedModeBanner: false,
+      locale: ref.watch(localeProvider),
       localizationsDelegates: const [
         DefaultWidgetsLocalizations.delegate,
         DefaultMaterialLocalizations.delegate,

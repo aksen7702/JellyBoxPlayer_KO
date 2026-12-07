@@ -18,6 +18,8 @@ import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
 import 'package:jplayer/src/providers/accounts_provider.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
+import 'package:jplayer/src/providers/guest_mode_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({this.addingServer = false, super.key});
@@ -385,17 +387,31 @@ class LoginPageState extends ConsumerState<LoginPage> {
                       ],
                       const SizedBox(height: 63),
                       _signInButton(),
+                      if (!widget.addingServer) ...[
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          onPressed: _submitting
+                              ? null
+                              : () async {
+                                  await ref
+                                      .read(guestModeProvider.notifier)
+                                      .setEnabled(true);
+                                },
+                          icon: const Icon(Icons.play_circle_outline),
+                          label: Text(S.current.continueWithoutServer),
+                        ),
+                      ],
                       if (widget.addingServer) ...[
                         const SizedBox(height: 12),
                         TextButton(
                           onPressed: context.pop,
-                          child: const Text('Cancel'),
+                          child: Text(S.current.cancel),
                         ),
                       ] else ...[
                         ?_savedServers(),
                         const SizedBox(height: 40),
                         ColorThemePicker(
-                          label: 'Pick your colors',
+                          label: S.current.pickYourColors,
                           centered: true,
                           scrollable: DeviceType.fromScreenSize(
                             MediaQuery.sizeOf(context),
@@ -510,14 +526,14 @@ class LoginPageState extends ConsumerState<LoginPage> {
       : null;
 
   Widget _loginField() => LabeledTextField(
-    label: 'Login',
+    label: S.current.login,
     keyboardType: TextInputType.text,
     controller: _emailInputController,
     textInputAction: TextInputAction.next,
   );
 
   Widget _passwordField() => LabeledTextField(
-    label: 'Password',
+    label: S.current.password,
     controller: _passwordInputController,
     obscureText: true,
     keyboardType: TextInputType.visiblePassword,
@@ -533,8 +549,7 @@ class LoginPageState extends ConsumerState<LoginPage> {
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       foregroundColor: Theme.of(context).colorScheme.onPrimary,
     ),
-    child: Text(
-      'Quick Connect',
+    child: Text(S.current.quickConnect,
       style: TextStyle(
         fontFamily: FontFamily.inter,
         fontSize: 12,
@@ -548,8 +563,7 @@ class LoginPageState extends ConsumerState<LoginPage> {
 
   Widget _signInButton() => ShadowedButton(
     onPressed: _submitting ? null : signIn,
-    child: const Text(
-      'Sign in',
+    child: Text(S.current.signIn,
       style: TextStyle(
         fontFamily: FontFamily.inter,
         fontSize: 16,

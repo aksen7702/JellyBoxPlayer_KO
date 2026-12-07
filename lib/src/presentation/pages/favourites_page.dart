@@ -16,6 +16,7 @@ import 'package:jplayer/src/presentation/widgets/scrollable_page_scaffold.dart';
 import 'package:jplayer/src/presentation/widgets/shimmer.dart';
 import 'package:jplayer/src/presentation/widgets/song_list_sliver.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class FavouritesPage extends ConsumerStatefulWidget {
   const FavouritesPage({super.key});
@@ -66,8 +67,7 @@ class _FavouritesPageState extends ConsumerState<FavouritesPage> {
           children: [
             const BackButton(),
             const SizedBox(width: 4),
-            Text(
-              'Favourites',
+            Text(S.current.favourites,
               style: TextStyle(
                 fontSize: _device.isMobile ? 22 : 26,
                 fontWeight: FontWeight.w600,

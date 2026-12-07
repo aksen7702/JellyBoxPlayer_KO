@@ -13,6 +13,7 @@ import 'package:jplayer/src/presentation/widgets/widgets.dart';
 import 'package:jplayer/src/providers/accounts_provider.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class LibraryPage extends ConsumerStatefulWidget {
   const LibraryPage({super.key});
@@ -96,11 +97,11 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                   if (ref.watch(accountsProvider).length > 1)
                     TextButton(
                       onPressed: () => unawaited(showServerSwitcher(context)),
-                      child: const Text('Switch server'),
+                      child: Text(S.current.switchServer),
                     ),
                   TextButton(
                     onPressed: ref.read(authProvider.notifier).logout,
-                    child: const Text('Logout'),
+                    child: Text(S.current.logout),
                   ),
                 ],
               ),
@@ -154,11 +155,10 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     super.dispose();
   }
 
-  Widget _noLibrariesMessage() => const SliverFillRemaining(
+  Widget _noLibrariesMessage() => SliverFillRemaining(
     hasScrollBody: false,
     child: Center(
-      child: Text(
-        'No libraries found :(',
+      child: Text(S.current.noLibrariesFound,
         textAlign: TextAlign.center,
         style: TextStyle(
           fontSize: 18,
@@ -203,8 +203,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     ),
   );
 
-  Widget _titleText() => const Text(
-    'Select Library',
+  Widget _titleText() => Text(S.current.selectLibrary,
     style: TextStyle(
       fontSize: 24,
       fontWeight: FontWeight.w600,

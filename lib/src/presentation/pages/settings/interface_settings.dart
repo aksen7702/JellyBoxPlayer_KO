@@ -6,21 +6,23 @@ import 'package:jplayer/src/presentation/pages/settings/settings_controls.dart';
 import 'package:jplayer/src/presentation/themes/app_colors.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/floating_panels.dart';
+import 'package:jplayer/src/providers/locale_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class InterfaceSettings extends ConsumerWidget {
   const InterfaceSettings({super.key});
 
-  static const Map<ItemList, String> _browseTabLabels = {
-    ItemList.albums: 'Albums',
-    ItemList.artists: 'Artists',
-    ItemList.songs: 'Songs',
-    ItemList.playlists: 'Playlists',
-    ItemList.genres: 'Genres',
+  static Map<ItemList, String> get _browseTabLabels => {
+    ItemList.albums: S.current.albums,
+    ItemList.artists: S.current.artists,
+    ItemList.songs: S.current.songs,
+    ItemList.playlists: S.current.playlists,
+    ItemList.genres: S.current.genres,
   };
 
-  static const Map<StartPage, String> _startPageLabels = {
-    StartPage.home: 'Home',
-    StartPage.browse: 'Browse',
+  static Map<StartPage, String> get _startPageLabels => {
+    StartPage.home: S.current.home,
+    StartPage.browse: S.current.browse,
   };
 
   static const Map<AnimatedCovers, String> _animatedCoversLabels = {
@@ -61,27 +63,39 @@ class InterfaceSettings extends ConsumerWidget {
         const SettingsGroupHeader('Navigation'),
         SettingsEnumDropdown<StartPage>(
           width: _dropdownWidth,
-          label: 'Default start page',
+          label: S.current.defaultStartPage,
           setting: AppSetting.defaultStartPage,
           value: defaultStartPageProvider,
           options: _startPageLabels,
         ),
         SettingsEnumDropdown<ItemList>(
           width: _dropdownWidth,
-          label: 'Default browse tab',
+          label: S.current.defaultBrowseTab,
           setting: AppSetting.defaultBrowseTab,
           value: defaultBrowseTabProvider,
           options: _browseTabLabels,
         ),
-        const SettingCheckbox(
+        SettingCheckbox(
           setting: AppSetting.letterRuler,
-          label: 'Show A–Z index on browse lists sorted by name',
+          label: S.current.showAzIndex,
         ),
         const SettingsGroupHeader('Look'),
+        SettingDropdown<String>(
+          label: S.current.language,
+          width: _dropdownWidth,
+          value: ref.watch(localeProvider).languageCode,
+          options: {
+            'ko': S.current.korean,
+            'en': S.current.english,
+          },
+          onChanged: (code) {
+            ref.read(localeProvider.notifier).setLocale(Locale(code));
+          },
+        ),
         const ColorThemePicker(),
         SettingsEnumDropdown<AppFont>(
           width: _dropdownWidth,
-          label: 'App font',
+          label: S.current.appFont,
           setting: AppSetting.appFont,
           value: appFontProvider,
           options: _fontLabels,
@@ -89,7 +103,7 @@ class InterfaceSettings extends ConsumerWidget {
         if (device.isDesktop)
           SettingsEnumDropdown<PanelStyle>(
             width: _dropdownWidth,
-            label: 'Sidebar and player',
+            label: S.current.sidebarAndPlayer,
             setting: AppSetting.panelStyle,
             value: panelStyleProvider,
             options: _panelStyleLabels,
@@ -98,7 +112,7 @@ class InterfaceSettings extends ConsumerWidget {
             ref.watch(panelStyleProvider).isFloating &&
             FloatingPanels.maxRadius >= 1)
           SettingSlider(
-            label: 'Corner rounding',
+            label: S.current.cornerRounding,
             setting: AppSetting.panelRadius,
             value: panelRadiusProvider,
             min: 0,
@@ -109,45 +123,45 @@ class InterfaceSettings extends ConsumerWidget {
             AppColors.from(context).isLight)
           SettingsEnumDropdown<PanelShadow>(
             width: _dropdownWidth,
-            label: 'Shadow',
+            label: S.current.shadow,
             setting: AppSetting.panelShadow,
             value: panelShadowProvider,
             options: _panelShadowLabels,
           ),
         if (device.isDesktop &&
             ref.watch(panelStyleProvider) == PanelStyle.infiniteFloating)
-          const SettingCheckbox(
+          SettingCheckbox(
             setting: AppSetting.panelTranslucent,
-            label: 'Make panels semi-transparent',
+            label: S.current.makePanelsSemiTransparent,
           ),
-        const SettingCheckbox(
+        SettingCheckbox(
           setting: AppSetting.artworkAccent,
-          label: 'Match button colours to the current track',
+          label: S.current.matchButtonColours,
         ),
-        const SettingCheckbox(
+        SettingCheckbox(
           setting: AppSetting.nowPlayingHalo,
-          label: 'Enable halo effect for currently playing media',
+          label: S.current.enableHaloEffect,
         ),
-        const SettingCheckbox(
+        SettingCheckbox(
           setting: AppSetting.ratingsHidden,
-          label: 'Hide song ratings',
+          label: S.current.hideSongRatings,
         ),
         if (device.isMobile) ...[
-          const SettingCheckbox(
+          SettingCheckbox(
             setting: AppSetting.albumArtTint,
-            label: 'Tint album pages with cover art colours',
+            label: S.current.tintAlbumPages,
           ),
           SettingsEnumDropdown<AnimatedCovers>(
             width: _dropdownWidth,
-            label: 'Animated album covers',
+            label: S.current.animatedAlbumCovers,
             setting: AppSetting.animatedCovers,
             value: animatedCoversProvider,
             options: _animatedCoversLabels,
           ),
         ] else
-          const SettingCheckbox(
+          SettingCheckbox(
             setting: AppSetting.desktopAnimatedCovers,
-            label: 'Enable animated cover art',
+            label: S.current.enableAnimatedCoverArt,
           ),
       ],
     );

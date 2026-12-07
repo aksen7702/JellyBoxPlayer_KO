@@ -17,6 +17,7 @@ import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
 import 'package:jplayer/src/providers/color_scheme_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 const _topSongsPreview = 5;
 const double heroAspectRatio = 16 / 9;
@@ -484,8 +485,8 @@ class _ArtistPageState extends ConsumerState<ArtistPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeading(
-          label: 'Popular',
+        SectionHeading(
+          label: S.current.popular,
           fontSize: 24,
           padding: EdgeInsets.only(top: 8),
         ),
@@ -517,8 +518,8 @@ class _ArtistPageState extends ConsumerState<ArtistPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeading(
-          label: 'Newest release',
+        SectionHeading(
+          label: S.current.newestRelease,
           fontSize: 24,
           padding: EdgeInsets.only(top: 8),
         ),
@@ -543,7 +544,7 @@ class _ArtistPageState extends ConsumerState<ArtistPage> {
       return CatalogAlbumCard(
         album: missing,
         muted: true,
-        subtitle: 'Not in your library',
+        subtitle: S.current.notInYourLibrary,
         onTap: () => context.pushNamed(
           branchAwareName(context, Routes.catalogAlbum),
           extra: {'album': missing},

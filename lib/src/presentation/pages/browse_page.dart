@@ -18,6 +18,7 @@ import 'package:jplayer/src/presentation/widgets/widgets.dart';
 import 'package:jplayer/src/providers/color_scheme_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/current_server_id_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class BrowsePage extends ConsumerStatefulWidget {
   const BrowsePage({super.key});
@@ -71,11 +72,11 @@ class _BrowsePageState extends ConsumerState<BrowsePage>
   late DeviceType _device;
 
   Map<ItemList, String> get _viewLabels => {
-    ItemList.albums: 'Albums',
-    ItemList.artists: 'Artists',
-    ItemList.genres: 'Genres',
-    ItemList.playlists: 'Playlists',
-    ItemList.songs: 'Songs',
+    ItemList.albums: S.current.albums,
+    ItemList.artists: S.current.artists,
+    ItemList.genres: S.current.genres,
+    ItemList.playlists: S.current.playlists,
+    ItemList.songs: S.current.songs,
   };
 
   void _onAlbumTap(LibraryItem album) {
@@ -191,12 +192,12 @@ class _BrowsePageState extends ConsumerState<BrowsePage>
         actions: [
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('No'),
+            child: Text(S.current.no),
           ),
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(true),
             isDestructiveAction: true,
-            child: const Text('Yes'),
+            child: Text(S.current.yes),
           ),
         ],
       ),
@@ -510,7 +511,7 @@ class _BrowsePageState extends ConsumerState<BrowsePage>
           child: Padding(
             padding: const EdgeInsets.only(bottom: 16),
             child: ItemCarousel(
-              title: 'Smart playlists',
+              title: S.current.smartPlaylists,
               items: AsyncValue.data(smart),
               device: _device,
               onItemTap: _onPlaylistTap,
@@ -585,7 +586,7 @@ class _BrowsePageState extends ConsumerState<BrowsePage>
                 ContextMenuAction(
                   entry: ContextMenuEntry.deletePlaylist,
                   icon: const Icon(Icons.delete_outline),
-                  label: const Text('Delete playlist'),
+                  label: Text(S.current.deletePlaylist),
                   run: () => _onDeletePlaylist(item),
                 ),
               ...contextMenuActions(
@@ -887,7 +888,7 @@ class _BrowsePageState extends ConsumerState<BrowsePage>
         onPressed: busy ? null : () => unawaited(_onShuffleAll()),
         iconSize: _headerIconSize ?? 24,
         color: Theme.of(context).colorScheme.onPrimary,
-        tooltip: 'Play shuffle',
+        tooltip: S.current.playShuffle,
         icon: const Icon(JPlayer.mix),
       );
     },
@@ -1049,7 +1050,7 @@ class _BrowsePageState extends ConsumerState<BrowsePage>
     onPressed: _openSearch,
     iconSize: _headerIconSize ?? 24,
     color: Theme.of(context).colorScheme.onPrimary,
-    tooltip: 'Search',
+    tooltip: S.current.search,
     icon: const Icon(JPlayer.search),
   );
 
@@ -1090,7 +1091,7 @@ class _BrowsePageState extends ConsumerState<BrowsePage>
         padding: EdgeInsets.zero,
         icon: const Icon(JPlayer.close),
       ),
-      hintText: 'Search',
+      hintText: S.current.search,
     ),
   );
 
@@ -1110,9 +1111,9 @@ class _BrowsePageState extends ConsumerState<BrowsePage>
           onChanged: (smart) => smart
               ? unawaited(_onCreateSmartPlaylist())
               : _onCreateNewPlaylist(),
-          entries: const [
-            AppDropdownEntry(value: false, label: 'New playlist'),
-            AppDropdownEntry(value: true, label: 'New smart playlist'),
+          entries: [
+            AppDropdownEntry(value: false, label: S.current.newPlaylist),
+            AppDropdownEntry(value: true, label: S.current.newSmartPlaylist),
           ],
         ),
         _ => const SizedBox.shrink(),

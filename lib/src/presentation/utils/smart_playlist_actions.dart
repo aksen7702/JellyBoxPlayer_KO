@@ -13,6 +13,7 @@ import 'package:jplayer/src/presentation/widgets/adaptive_dialog_action.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/smart_playlist/save_as_playlist_form.dart';
 import 'package:jplayer/src/presentation/widgets/smart_playlist/smart_playlist_editor.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 Future<SmartPlaylist?> editSmartPlaylist(
   BuildContext context,
@@ -48,12 +49,12 @@ Future<bool> deleteSmartPlaylist(
       actions: [
         AdaptiveDialogAction(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(S.current.cancel),
         ),
         AdaptiveDialogAction(
           onPressed: () => Navigator.of(context).pop(true),
           isDestructiveAction: true,
-          child: const Text('Delete'),
+          child: Text(S.current.delete),
         ),
       ],
     ),
@@ -103,19 +104,19 @@ Future<bool> confirmEveryTimeRefresh(
                   actions: [
                     CupertinoDialogAction(
                       onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Cancel'),
+                      child: Text(S.current.cancel),
                     ),
                     CupertinoDialogAction(
                       onPressed: () =>
                           Navigator.of(context).pop(_KeepOrRemove.keep),
                       isDefaultAction: true,
-                      child: const Text('Keep download'),
+                      child: Text(S.current.keepDownload),
                     ),
                     CupertinoDialogAction(
                       onPressed: () =>
                           Navigator.of(context).pop(_KeepOrRemove.remove),
                       isDestructiveAction: true,
-                      child: const Text('Remove download'),
+                      child: Text(S.current.removeDownload),
                     ),
                   ],
                 )
@@ -155,19 +156,19 @@ class _KeepOrRemoveDialog extends StatelessWidget {
             TextButton(
               onPressed: pop,
               style: ModalFormActions.buttonStyle(context),
-              child: const Text('Cancel'),
+              child: Text(S.current.cancel),
             ),
             TextButton(
               onPressed: () => pop(_KeepOrRemove.remove),
               style: ModalFormActions.buttonStyle(
                 context,
               ).copyWith(foregroundColor: WidgetStatePropertyAll(error)),
-              child: const Text('Remove download'),
+              child: Text(S.current.removeDownload),
             ),
             TextButton(
               onPressed: () => pop(_KeepOrRemove.keep),
               style: ModalFormActions.buttonStyle(context, primary: true),
-              child: const Text('Keep download'),
+              child: Text(S.current.keepDownload),
             ),
           ],
         ),
@@ -212,7 +213,7 @@ class _KeepOrRemoveSheet extends StatelessWidget {
           TextButton(
             onPressed: () => pop(_KeepOrRemove.keep),
             style: style(primary: true),
-            child: const Text('Keep download'),
+            child: Text(S.current.keepDownload),
           ),
           const SizedBox(height: 8),
           TextButton(
@@ -220,13 +221,13 @@ class _KeepOrRemoveSheet extends StatelessWidget {
             style: style().copyWith(
               foregroundColor: WidgetStatePropertyAll(error),
             ),
-            child: const Text('Remove download'),
+            child: Text(S.current.removeDownload),
           ),
           const SizedBox(height: 8),
           TextButton(
             onPressed: pop,
             style: style(),
-            child: const Text('Cancel'),
+            child: Text(S.current.cancel),
           ),
         ],
       ),

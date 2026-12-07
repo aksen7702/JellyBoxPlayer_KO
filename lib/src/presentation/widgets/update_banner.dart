@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/src/core/updates/release_checker.dart';
 import 'package:jplayer/src/domain/providers/update_banner_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class UpdateBanner extends ConsumerWidget {
   const UpdateBanner({required this.update, super.key});
@@ -42,7 +43,7 @@ class UpdateBanner extends ConsumerWidget {
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: _BannerLink(
-                    label: 'Download',
+                    label: S.current.download,
                     style: style,
                     onTap: () => unawaited(
                       launchUrl(
@@ -56,7 +57,7 @@ class UpdateBanner extends ConsumerWidget {
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: _BannerLink(
-                    label: 'Close',
+                    label: S.current.close,
                     style: style,
                     onTap: () => ref
                         .read(dismissedUpdateProvider.notifier)

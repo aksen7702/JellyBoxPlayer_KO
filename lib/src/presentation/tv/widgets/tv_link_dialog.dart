@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/src/domain/providers/cloud_provider.dart';
 import 'package:jplayer/src/presentation/tv/tv_tokens.dart';
 import 'package:jplayer/src/presentation/tv/widgets/tv_button.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvLinkDialog extends ConsumerStatefulWidget {
   const TvLinkDialog({super.key});
@@ -71,8 +72,7 @@ class _TvLinkDialogState extends ConsumerState<TvLinkDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Connect to Jellybox Link',
+              Text(S.current.connectToJellyboxLink,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 8),
@@ -102,9 +102,8 @@ class _TvLinkDialogState extends ConsumerState<TvLinkDialog> {
               ),
               const SizedBox(height: 8),
               if (!_failed)
-                const Center(
-                  child: Text(
-                    'The code works for 10 minutes.',
+                Center(
+                  child: Text(S.current.quickConnectCodeDuration,
                     style: TvTokens.caption,
                   ),
                 ),
@@ -114,7 +113,7 @@ class _TvLinkDialogState extends ConsumerState<TvLinkDialog> {
                 children: [
                   if (_failed) ...[
                     TvButton(
-                      label: 'Try again',
+                      label: S.current.tryAgain,
                       icon: Icons.refresh,
                       primary: true,
                       autofocus: true,
@@ -123,7 +122,7 @@ class _TvLinkDialogState extends ConsumerState<TvLinkDialog> {
                     const SizedBox(width: 10),
                   ],
                   TvButton(
-                    label: 'Cancel',
+                    label: S.current.cancel,
                     autofocus: !_failed,
                     onSelect: () => Navigator.of(context).pop(false),
                   ),

@@ -4,6 +4,7 @@ import 'package:jplayer/src/data/cloud/cloud_host_adapter.dart';
 import 'package:jplayer/src/domain/providers/app_settings_provider.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/labeled_text_field.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 Future<void> editDeviceName(BuildContext context) =>
     showFormModal<void>(context, builder: (context) => const DeviceNameForm());
@@ -68,7 +69,7 @@ class _DeviceNameFormState extends ConsumerState<DeviceNameForm> {
           const SizedBox(height: 16),
           LabeledTextField(
             controller: _name,
-            label: 'Name',
+            label: S.current.name,
             placeholder: continuityDeviceName(),
             autofocus: true,
             textInputAction: TextInputAction.done,

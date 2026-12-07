@@ -18,6 +18,7 @@ import 'package:jplayer/src/providers/accounts_provider.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
 import 'package:jplayer/src/providers/current_server_id_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 @immutable
 sealed class _Choice {
@@ -173,7 +174,7 @@ class LibrarySelectorButton extends ConsumerWidget {
       return [
         AppDropdownEntry(
           value: _Server(account.serverId),
-          label: 'Sign in again',
+          label: S.current.signInAgain,
           leadingBuilder: (color) => Icon(Icons.login, size: 20, color: color),
         ),
       ];
@@ -198,7 +199,7 @@ class LibrarySelectorButton extends ConsumerWidget {
       return [
         AppDropdownEntry(
           value: _Server(account.serverId),
-          label: 'Open',
+          label: S.current.open,
           leadingBuilder: (color) =>
               Icon(Icons.dns_outlined, size: 20, color: color),
         ),

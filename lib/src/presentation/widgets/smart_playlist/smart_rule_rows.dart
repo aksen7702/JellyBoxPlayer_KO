@@ -11,6 +11,7 @@ import 'package:jplayer/src/presentation/widgets/app_text_input.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
 import 'package:jplayer/src/presentation/widgets/smart_playlist/smart_ref_picker.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 typedef RefSearchFor = RefSearch Function(SmartField field);
 
@@ -79,7 +80,7 @@ class SmartRuleRow extends ConsumerWidget {
               ],
             ),
           ),
-          SmartRemoveButton(tooltip: 'Remove rule', onPressed: onRemove),
+          SmartRemoveButton(tooltip: S.current.removeRule, onPressed: onRemove),
         ],
       ),
     );
@@ -243,7 +244,7 @@ class SmartGroupBox extends StatelessWidget {
                   onChanged: (match) => onChanged(group.copyWith(match: match)),
                 ),
               ),
-              SmartRemoveButton(tooltip: 'Remove group', onPressed: onRemove),
+              SmartRemoveButton(tooltip: S.current.removeGroup, onPressed: onRemove),
             ],
           ),
           for (final (index, rule) in rules.indexed)
@@ -263,7 +264,7 @@ class SmartGroupBox extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: SmartAddButton(
-              label: 'Rule',
+              label: S.current.rule,
               onPressed: () => onChanged(
                 group.copyWith(
                   children: [...rules, SmartRule.initial(SmartField.genre)],
@@ -294,7 +295,7 @@ class SmartMatchLine extends StatelessWidget {
     spacing: 8,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
-      const Text('Match'),
+      Text(S.current.match),
       SmartSelect<RuleMatch>(
         value: match,
         values: RuleMatch.values,
@@ -339,7 +340,7 @@ class _RefChips extends StatelessWidget {
       if (refs.isEmpty)
         AppChip(
           avatar: const Icon(Icons.add, size: 16),
-          label: const Text('Choose'),
+          label: Text(S.current.choose),
           onPressed: onAdd,
         )
       else

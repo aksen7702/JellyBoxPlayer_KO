@@ -17,6 +17,7 @@ import 'package:jplayer/src/presentation/widgets/offline_notice.dart';
 import 'package:jplayer/src/presentation/widgets/shimmer.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvAlbumPage extends ConsumerStatefulWidget {
   const TvAlbumPage({required this.album, super.key});
@@ -106,7 +107,7 @@ class _TvAlbumPageState extends ConsumerState<TvAlbumPage> with AlbumPageState {
       details: albumDetails(),
       actions: [
         TvButton(
-          label: 'Play',
+          label: S.current.play,
           icon: Icons.play_arrow_rounded,
           primary: true,
           autofocus: true,
@@ -200,7 +201,7 @@ class _TvAlbumPageState extends ConsumerState<TvAlbumPage> with AlbumPageState {
     if (similar != null && similar.isNotEmpty) {
       shelves.add(
         TvShelf(
-          title: 'You may also like',
+          title: S.current.youMayAlsoLike,
           items: AsyncData(similar),
           horizontalPadding: 16,
           imageFor: (item) =>
@@ -229,8 +230,8 @@ class _TvAlbumPageState extends ConsumerState<TvAlbumPage> with AlbumPageState {
       );
     }
     if (!loadFailed && !ref.watch(isOfflineProvider)) {
-      return const Center(
-        child: Text('No songs in this album', style: TvTokens.body),
+      return Center(
+        child: Text(S.current.noSongsInAlbum, style: TvTokens.body),
       );
     }
     return Center(

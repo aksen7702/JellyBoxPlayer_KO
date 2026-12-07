@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/resources/resources.dart';
 import 'package:jplayer/src/providers/color_scheme_provider.dart';
 import 'package:palette_generator/palette_generator.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 const Color _kBackgroundColor = Color(0xffa0a0a0);
 const Color _kPlaceholderColor = Color(0x80404040);
@@ -144,7 +145,7 @@ class PaletteSwatches extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Text('Palette generator:'),
+        Text(S.current.paletteGenerator),
         const SizedBox(height: 6),
         Wrap(
           children: paletteGen.colors
@@ -189,7 +190,7 @@ class PaletteSwatches extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 30),
-        const Text('Color scheme:'),
+        Text(S.current.colorSchemeLabel),
         const SizedBox(height: 6),
         Wrap(
           children: List.generate(

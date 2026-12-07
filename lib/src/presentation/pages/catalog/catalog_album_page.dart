@@ -9,6 +9,7 @@ import 'package:jplayer/src/domain/providers/catalog_preview_provider.dart';
 import 'package:jplayer/src/domain/providers/catalog_provider.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class CatalogAlbumPage extends ConsumerStatefulWidget {
   const CatalogAlbumPage({required this.album, super.key});
@@ -103,8 +104,7 @@ class _CatalogAlbumPageState extends ConsumerState<CatalogAlbumPage> {
         SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.fromLTRB(edgePadding, 24, edgePadding, 0),
-            child: Text(
-              'Could not load this album.',
+            child: Text(S.current.couldNotLoadThisAlbum,
               style: TextStyle(
                 color: _theme.colorScheme.onPrimary.withValues(alpha: 0.7),
               ),
@@ -447,7 +447,7 @@ class _TrackRowState extends State<_TrackRow> {
                     if (playable) ...[
                       if (artist != null) const SizedBox(width: 6),
                       AudioQualityBadge(
-                        label: 'Preview',
+                        label: S.current.preview,
                         fontSize: isTablet ? 11 : 9,
                         textColor: onPrimary.withValues(alpha: 0.7),
                       ),

@@ -4,6 +4,7 @@ import 'package:jplayer/src/domain/models/models.dart';
 import 'package:jplayer/src/domain/providers/playback_provider.dart';
 import 'package:jplayer/src/domain/providers/resume_points_provider.dart';
 import 'package:jplayer/src/domain/providers/set_playback_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 String resumePointLabel(ResumePoint point) =>
     '${point.songName} · ${_clock(point.position)}';
@@ -58,7 +59,7 @@ class ResumeSetButton extends ConsumerWidget {
         child: OutlinedButton.icon(
           onPressed: busy ? null : () => resumeSet(context, ref, point),
           icon: const Icon(Icons.play_circle_outline, size: 18),
-          label: const Text('Resume'),
+          label: Text(S.current.resume),
           style: OutlinedButton.styleFrom(
             foregroundColor: color,
             side: BorderSide(color: color.withValues(alpha: 0.4)),

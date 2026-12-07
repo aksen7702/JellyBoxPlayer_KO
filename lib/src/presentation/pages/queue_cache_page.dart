@@ -6,6 +6,7 @@ import 'package:jplayer/src/data/storages/queue_cache_database.dart';
 import 'package:jplayer/src/domain/providers/app_settings_provider.dart';
 import 'package:jplayer/src/domain/providers/playback_provider.dart';
 import 'package:jplayer/src/domain/providers/queue_cache_report_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class QueueCachePage extends ConsumerWidget {
   const QueueCachePage({super.key});
@@ -49,17 +50,17 @@ class QueueCachePage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Queue cache'),
+        title: Text(S.current.queueCache),
         actions: [
           IconButton(
             onPressed: () => ref.invalidate(queueCacheReportProvider),
             icon: const Icon(Icons.refresh),
-            tooltip: 'Refresh',
+            tooltip: S.current.refresh,
           ),
           IconButton(
             onPressed: () => _purge(ref),
             icon: const Icon(Icons.delete_outline),
-            tooltip: 'Purge cache',
+            tooltip: S.current.purgeCache,
           ),
         ],
       ),

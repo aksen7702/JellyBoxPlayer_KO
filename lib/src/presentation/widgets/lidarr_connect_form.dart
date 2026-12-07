@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/src/domain/providers/lidarr_provider.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/labeled_text_field.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class LidarrConnectForm extends ConsumerStatefulWidget {
   const LidarrConnectForm({
@@ -78,8 +79,7 @@ class _LidarrConnectFormState extends ConsumerState<LidarrConnectForm> {
             const ModalFormHeader('Connect Lidarr'),
             const SizedBox(height: 8),
           ],
-          Text(
-            'The API key is under Settings > General in Lidarr.',
+          Text(S.current.lidarrApiKeyHelp,
             style: TextStyle(
               fontSize: 14,
               color: theme.colorScheme.onPrimary.withValues(alpha: 0.7),
@@ -88,7 +88,7 @@ class _LidarrConnectFormState extends ConsumerState<LidarrConnectForm> {
           const SizedBox(height: 16),
           LabeledTextField(
             controller: _urlController,
-            label: 'Server address',
+            label: S.current.serverAddress,
             placeholder: 'http://lidarr.home:8686',
             keyboardType: TextInputType.url,
             textInputAction: TextInputAction.next,

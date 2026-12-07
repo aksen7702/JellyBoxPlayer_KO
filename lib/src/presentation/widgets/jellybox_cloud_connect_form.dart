@@ -8,6 +8,7 @@ import 'package:jplayer/src/domain/providers/cloud_provider.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/labeled_text_field.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class JellyboxCloudConnectForm extends ConsumerStatefulWidget {
   const JellyboxCloudConnectForm({
@@ -128,7 +129,7 @@ class _JellyboxCloudConnectFormState
               child: TextButton(
                 onPressed: () => unawaited(_disconnect()),
                 style: ModalFormActions.buttonStyle(context),
-                child: const Text('Disconnect'),
+                child: Text(S.current.disconnect),
               ),
             ),
           ] else ...[
@@ -146,7 +147,7 @@ class _JellyboxCloudConnectFormState
             if (kDebugMode) ...[
               LabeledTextField(
                 controller: _address,
-                label: 'Server',
+                label: S.current.server,
                 placeholder: '192.168.1.10:4010',
                 keyboardType: TextInputType.url,
               ),
@@ -154,7 +155,7 @@ class _JellyboxCloudConnectFormState
             ],
             LabeledTextField(
               controller: _email,
-              label: 'Email',
+              label: S.current.email,
               keyboardType: TextInputType.emailAddress,
               autofocus: true,
               textInputAction: TextInputAction.next,
@@ -162,7 +163,7 @@ class _JellyboxCloudConnectFormState
             const SizedBox(height: 8),
             LabeledTextField(
               controller: _password,
-              label: 'Password',
+              label: S.current.password,
               obscureText: true,
               textInputAction: TextInputAction.done,
             ),
@@ -171,7 +172,7 @@ class _JellyboxCloudConnectFormState
               child: TextButton(
                 onPressed: () => unawaited(_forgotPassword()),
                 style: ModalFormActions.buttonStyle(context),
-                child: const Text('Forgot password?'),
+                child: Text(S.current.forgotPassword),
               ),
             ),
             if (state.error case final error?)

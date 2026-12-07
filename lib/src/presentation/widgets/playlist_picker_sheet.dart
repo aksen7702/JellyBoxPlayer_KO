@@ -6,6 +6,7 @@ import 'package:jplayer/src/presentation/themes/app_colors.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
 import 'package:jplayer/src/presentation/widgets/shimmer.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class PlaylistPickerSheet extends ConsumerWidget {
   const PlaylistPickerSheet({required this.isDesktop, super.key});
@@ -41,14 +42,13 @@ class PlaylistPickerSheet extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const Text(
-                'Add to playlist',
+              Text(S.current.addToPlaylist,
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               const Spacer(),
               HoverIconButton(
                 icon: const Icon(Icons.close),
-                tooltip: 'Close',
+                tooltip: S.current.close,
                 iconSize: 24,
                 onPressed: () => Navigator.pop(context),
               ),
@@ -59,8 +59,7 @@ class PlaylistPickerSheet extends ConsumerWidget {
             key: formKey,
             child: DropdownButtonFormField<LibraryItem>(
               onSaved: (value) => Navigator.of(context).pop(value),
-              hint: const Text(
-                'Select a playlist',
+              hint: Text(S.current.selectAPlaylist,
                 style: TextStyle(fontSize: 14),
               ),
               onChanged: (_) {},
@@ -94,7 +93,7 @@ class PlaylistPickerSheet extends ConsumerWidget {
                       formKey.currentState!.save();
                     }
                   },
-                  child: const Text('Add to playlist'),
+                  child: Text(S.current.addToPlaylist),
                 ),
               ],
             ),

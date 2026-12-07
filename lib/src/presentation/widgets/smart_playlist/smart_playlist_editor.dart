@@ -28,6 +28,7 @@ import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/smart_playlist/smart_modal_theme.dart';
 import 'package:jplayer/src/presentation/widgets/smart_playlist/smart_ref_picker.dart';
 import 'package:jplayer/src/presentation/widgets/smart_playlist/smart_rule_rows.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 Future<SmartPlaylist?> showSmartPlaylistEditor(
   BuildContext context, {
@@ -487,14 +488,14 @@ class _SmartPlaylistEditorState extends ConsumerState<SmartPlaylistEditor> {
         spacing: 8,
         children: [
           SmartAddButton(
-            label: 'Rule',
+            label: S.current.rule,
             onPressed: () => _setRoot(
               [...children, SmartRule.initial(SmartField.genre)],
               [..._nodeKeys, _nextKey++],
             ),
           ),
           SmartAddButton(
-            label: 'Group',
+            label: S.current.group,
             onPressed: () => _setRoot(
               [
                 ...children,
@@ -651,7 +652,7 @@ class _SmartPlaylistEditorState extends ConsumerState<SmartPlaylistEditor> {
         children: [
           AppCheckbox(
             value: _perArtist,
-            label: const Text('At most'),
+            label: Text(S.current.atMost),
             onChanged: (on) {
               _perArtist = on;
               _setRules(
@@ -682,8 +683,7 @@ class _SmartPlaylistEditorState extends ConsumerState<SmartPlaylistEditor> {
       return Text('Add a rule to see which songs match.', style: secondary);
     }
     if (!_rules.isValid) {
-      return Text(
-        'Finish the highlighted rules to see a preview.',
+      return Text(S.current.finishHighlightedRules,
         style: secondary,
       );
     }
@@ -777,7 +777,7 @@ class _SmartPlaylistEditorState extends ConsumerState<SmartPlaylistEditor> {
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
             style: ModalFormActions.buttonStyle(context),
-            child: const Text('Cancel'),
+            child: Text(S.current.cancel),
           ),
           const SizedBox(width: 8),
           TextButton(

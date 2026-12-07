@@ -7,6 +7,7 @@ import 'package:jplayer/src/domain/models/models.dart';
 import 'package:jplayer/src/domain/providers/providers.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 @visibleForTesting
 class DownloadsPageKeys {
@@ -130,8 +131,7 @@ class DownloadsPage extends StatelessWidget {
         horizontalPadding: device.isMobile ? 16 : 30,
         child: Row(
           children: [
-            Text(
-              'Downloads',
+            Text(S.current.downloads,
               style: TextStyle(
                 fontSize: device.isMobile ? 24 : 36,
                 fontWeight: FontWeight.w600,
@@ -209,8 +209,8 @@ class DownloadsPage extends StatelessWidget {
             ].where((items) => items.isNotEmpty).length;
 
             if (sections == 0) {
-              return const SliverToBoxAdapter(
-                child: Center(child: Text('No downloads yet')),
+              return SliverToBoxAdapter(
+                child: Center(child: Text(S.current.noDownloadsYet)),
               );
             }
 

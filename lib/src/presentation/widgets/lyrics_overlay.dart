@@ -15,6 +15,7 @@ import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
 import 'package:jplayer/src/presentation/widgets/loading_icon.dart';
 import 'package:jplayer/src/presentation/widgets/shimmer.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class LyricsLookupIndicator extends StatelessWidget {
   const LyricsLookupIndicator({required this.icon, super.key});
@@ -158,7 +159,7 @@ class _LyricsPanel extends ConsumerWidget {
               },
               color: Colors.white,
               iconSize: 24,
-              tooltip: 'Studio mode',
+              tooltip: S.current.studioMode,
               icon: const Icon(Icons.fullscreen),
             ),
             HoverIconButton(
@@ -166,7 +167,7 @@ class _LyricsPanel extends ConsumerWidget {
                   ref.read(lyricsVisibleProvider.notifier).state = false,
               color: Colors.white,
               iconSize: 24,
-              tooltip: 'Close lyrics',
+              tooltip: S.current.closeLyrics,
               icon: const Icon(Icons.close),
             ),
           ],

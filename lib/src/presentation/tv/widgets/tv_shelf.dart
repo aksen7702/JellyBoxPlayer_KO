@@ -5,6 +5,7 @@ import 'package:jplayer/src/presentation/tv/tv_tokens.dart';
 import 'package:jplayer/src/presentation/tv/widgets/tv_button.dart';
 import 'package:jplayer/src/presentation/tv/widgets/tv_card.dart';
 import 'package:jplayer/src/presentation/widgets/shimmer.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvShelf extends StatelessWidget {
   const TvShelf({
@@ -151,10 +152,10 @@ class TvShelf extends StatelessWidget {
     ),
     child: Row(
       children: [
-        const Text('Could not load this section', style: TvTokens.caption),
+        Text(S.current.couldNotLoadThisSection, style: TvTokens.caption),
         if (onRetry != null) ...[
           const SizedBox(width: 16),
-          TvButton(label: 'Retry', icon: Icons.refresh, onSelect: onRetry),
+          TvButton(label: S.current.retry, icon: Icons.refresh, onSelect: onRetry),
         ],
       ],
     ),

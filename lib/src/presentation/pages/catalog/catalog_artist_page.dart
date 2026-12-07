@@ -8,6 +8,7 @@ import 'package:jplayer/src/config/routes.dart';
 import 'package:jplayer/src/domain/providers/catalog_provider.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class CatalogArtistPage extends ConsumerStatefulWidget {
   const CatalogArtistPage({required this.artist, super.key});
@@ -122,8 +123,7 @@ class _CatalogArtistPageState extends ConsumerState<CatalogArtistPage> {
                   _horizontalPadding,
                   0,
                 ),
-                child: Text(
-                  'Could not load albums.',
+                child: Text(S.current.couldNotLoadAlbumsPeriod,
                   style: TextStyle(
                     color: _theme.colorScheme.onPrimary.withValues(alpha: 0.7),
                   ),

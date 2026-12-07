@@ -15,6 +15,7 @@ import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/player_provider.dart';
 import 'package:just_audio/just_audio.dart' show LoopMode;
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class AndroidAutoHandler implements AudioBrowseDelegate {
   AndroidAutoHandler(this._ref, this._content);
@@ -112,6 +113,7 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
       AutoMediaId.home => _home(),
       AutoMediaId.library => _library(),
       AutoMediaId.downloads => _downloads(),
+      AutoMediaId.youtube => _youtube(),
       AutoMediaId.albums || AutoMediaId.playlists => _setList(parent),
       AutoMediaId.songs => _songList(parent),
       AutoMediaId.artists => _artists(parent),
@@ -119,7 +121,8 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
       AutoMediaId.album ||
       AutoMediaId.playlist ||
       AutoMediaId.mix ||
-      AutoMediaId.download => _setSongs(parent),
+      AutoMediaId.download ||
+      AutoMediaId.youtubePlaylist => _setSongs(parent),
       _ => const [],
     };
   }
@@ -183,7 +186,8 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
           AutoMediaId.download ||
           AutoMediaId.playlist ||
           AutoMediaId.mix ||
-          AutoMediaId.artist:
+          AutoMediaId.artist ||
+          AutoMediaId.youtubePlaylist:
         await _content.play(parsed.type, id);
     }
   }
@@ -277,9 +281,9 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
           LoopMode.one => 'drawable/ic_auto_repeat_one_on',
         },
         label: switch (loop) {
-          LoopMode.off => 'Repeat',
-          LoopMode.all => 'Repeat all',
-          LoopMode.one => 'Repeat one',
+          LoopMode.off => S.current.repeat,
+          LoopMode.all => S.current.repeatAll,
+          LoopMode.one => S.current.repeatOne,
         },
         name: repeatAction,
       ),
@@ -294,7 +298,7 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
       if (song != null && !song.isRadioStream && !_offline)
         MediaControl.custom(
           androidIcon: 'drawable/ic_auto_instant_mix',
-          label: 'Instant mix',
+          label: S.current.instantMix,
           name: instantMixAction,
         ),
     ];
@@ -318,19 +322,36 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
   }
 
   Future<List<MediaItem>> _root() async {
+    final ytEntries = _content.youtubePlaylists();
     if (!_content.isSignedIn) {
-      return const [
-        MediaItem(
-          id: AutoMediaId.signIn,
-          title: 'Sign in on your phone',
-          artist: 'Open JellyBox to connect to your server',
-        ),
+      return [
+        if (ytEntries.isNotEmpty)
+          _folder(AutoMediaId.youtube, S.current.youtube, children: _listChildren),
+        if (ytEntries.isEmpty)
+          MediaItem(
+            id: AutoMediaId.signIn,
+            title: S.current.signInOnYourPhone,
+            artist: S.current.carSignInArtist,
+          ),
       ];
     }
     return [
-      _folder(AutoMediaId.home, 'Home', children: _gridChildren),
-      _folder(AutoMediaId.library, 'Library', children: _listChildren),
-      _folder(AutoMediaId.downloads, 'Downloads', children: _gridChildren),
+      _folder(AutoMediaId.home, S.current.home, children: _gridChildren),
+      _folder(AutoMediaId.library, S.current.library, children: _listChildren),
+      _folder(AutoMediaId.downloads, S.current.downloads, children: _gridChildren),
+      if (ytEntries.isNotEmpty)
+        _folder(AutoMediaId.youtube, S.current.youtube, children: _listChildren),
+    ];
+  }
+
+  Future<List<MediaItem>> _youtube() async {
+    final entries = _content.youtubePlaylists();
+    return [
+      for (final entry in entries)
+        _setFolder(
+          AutoMediaId(AutoMediaId.youtubePlaylist, id: entry.id),
+          entry,
+        ),
     ];
   }
 
@@ -339,7 +360,7 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
   static final _offlineNotice = [
     MediaItem(
       id: AutoMediaId.offline,
-      title: "JellyBox can't connect to your server",
+      title: S.current.carOfflineTitle,
       artist: 'Downloads are still available',
       artUri: Uri.parse(
         'android.resource://com.prodigytech.jellybox/drawable/ic_auto_offline',
@@ -371,9 +392,9 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
       _content.playlists(limit: homeRowLimit),
     ]);
     return [
-      ..._folderGroup('Recently added', AutoMediaId.album, recent),
-      ..._folderGroup('Made for you', AutoMediaId.mix, _content.mixes()),
-      ..._folderGroup('Playlists', AutoMediaId.playlist, playlists),
+      ..._folderGroup(S.current.recentlyAdded, AutoMediaId.album, recent),
+      ..._folderGroup(S.current.madeForYou, AutoMediaId.mix, _content.mixes()),
+      ..._folderGroup(S.current.playlists, AutoMediaId.playlist, playlists),
       ..._folderGroup(
         'Favourites',
         AutoMediaId.album,
@@ -386,10 +407,10 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
     if (_offline)
       ..._offlineNotice
     else ...[
-      _folder(AutoMediaId.albums, 'Albums', children: _gridChildren),
-      _folder(AutoMediaId.artists, 'Artists', children: _listChildren),
-      _folder(AutoMediaId.playlists, 'Playlists', children: _listChildren),
-      _folder(AutoMediaId.songs, 'Songs', children: _songChildren),
+      _folder(AutoMediaId.albums, S.current.albums, children: _gridChildren),
+      _folder(AutoMediaId.artists, S.current.artists, children: _listChildren),
+      _folder(AutoMediaId.playlists, S.current.playlists, children: _listChildren),
+      _folder(AutoMediaId.songs, S.current.songs, children: _songChildren),
     ],
   ];
 
@@ -397,7 +418,7 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
     final CarDownloads(:albums, :playlists) = await _content.downloads();
     final grouped = albums.isNotEmpty && playlists.isNotEmpty;
     return [
-      ..._folderGroup(grouped ? 'Albums' : null, AutoMediaId.download, albums),
+      ..._folderGroup(grouped ? S.current.albums : null, AutoMediaId.download, albums),
       ..._folderGroup(
         grouped ? 'Playlists' : null,
         AutoMediaId.download,
@@ -489,14 +510,14 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
 
   MediaItem _playAll(AutoMediaId set, {String? name, Uri? artUri}) => MediaItem(
     id: set.all.encode(),
-    title: 'Play all',
+    title: S.current.playAll,
     artist: name,
     artUri: autoArtUri(artUri),
   );
 
   MediaItem _loadMore(AutoMediaId parent) => MediaItem(
     id: parent.withStart(parent.start + CarContent.pageSize).encode(),
-    title: 'Load more…',
+    title: S.current.loadMore,
     playable: false,
   );
 

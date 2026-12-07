@@ -5,6 +5,7 @@ import 'package:jplayer/src/domain/providers/app_settings_provider.dart';
 import 'package:jplayer/src/presentation/tv/tv_tokens.dart';
 import 'package:jplayer/src/presentation/tv/widgets/tv_button.dart';
 import 'package:jplayer/src/presentation/tv/widgets/tv_text_field.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvDeviceNameDialog extends ConsumerStatefulWidget {
   const TvDeviceNameDialog({super.key});
@@ -54,8 +55,7 @@ class _TvDeviceNameDialogState extends ConsumerState<TvDeviceNameDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Device name',
+            Text(S.current.deviceName,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
@@ -66,7 +66,7 @@ class _TvDeviceNameDialogState extends ConsumerState<TvDeviceNameDialog> {
             ),
             const SizedBox(height: 20),
             TvTextField(
-              label: 'Name',
+              label: S.current.name,
               controller: _name,
               keyboardType: TextInputType.text,
               textInputAction: TextInputAction.done,
@@ -78,12 +78,12 @@ class _TvDeviceNameDialogState extends ConsumerState<TvDeviceNameDialog> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TvButton(
-                  label: 'Cancel',
+                  label: S.current.cancel,
                   onSelect: () => Navigator.of(context).pop(),
                 ),
                 const SizedBox(width: 10),
                 TvButton(
-                  label: 'Save',
+                  label: S.current.save,
                   icon: Icons.check,
                   primary: true,
                   onSelect: _save,

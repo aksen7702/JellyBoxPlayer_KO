@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class ContinuityIntro extends StatelessWidget {
   const ContinuityIntro({super.key});
@@ -81,7 +82,7 @@ class ContinuityIntro extends StatelessWidget {
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
                 style: ModalFormActions.buttonStyle(context, primary: true),
-                child: const Text('Got it'),
+                child: Text(S.current.gotIt),
               ),
             ],
           ),

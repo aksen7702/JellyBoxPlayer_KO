@@ -5,6 +5,7 @@ import 'package:jplayer/resources/resources.dart';
 import 'package:jplayer/src/domain/providers/discovered_servers_provider.dart';
 import 'package:jplayer/src/presentation/utils/server_logo.dart';
 import 'package:jplayer/src/presentation/widgets/labeled_text_field.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 enum ServerUrlFieldMode { discovering, manual, selected }
 
@@ -116,7 +117,7 @@ class _ServerUrlFieldState extends State<ServerUrlField> {
             IconButton(
               onPressed: widget.onEdit,
               visualDensity: VisualDensity.compact,
-              tooltip: 'Enter a server address',
+              tooltip: S.current.enterServerAddress,
               icon: const Icon(
                 Icons.edit,
                 color: AppColors.onFieldHint,

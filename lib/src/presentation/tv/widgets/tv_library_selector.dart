@@ -9,6 +9,7 @@ import 'package:jplayer/src/presentation/tv/tv_tokens.dart';
 import 'package:jplayer/src/presentation/tv/widgets/tv_focusable.dart';
 import 'package:jplayer/src/presentation/tv/widgets/tv_options_dialog.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvLibrarySelector extends ConsumerWidget {
   const TvLibrarySelector({super.key});
@@ -102,8 +103,7 @@ class _LibraryDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Library',
+              Text(S.current.library,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 14),

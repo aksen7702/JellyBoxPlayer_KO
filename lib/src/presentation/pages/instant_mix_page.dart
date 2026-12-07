@@ -13,6 +13,7 @@ import 'package:jplayer/src/presentation/widgets/collection_download_button.dart
 import 'package:jplayer/src/presentation/widgets/resume_set_button.dart';
 import 'package:jplayer/src/presentation/widgets/song_list_sliver.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class InstantMixPage extends ConsumerStatefulWidget {
   const InstantMixPage({required this.mix, super.key});
@@ -95,9 +96,9 @@ class _InstantMixPageState extends ConsumerState<InstantMixPage> {
       ],
       slivers: [
         if (songs.isEmpty && !isLoading)
-          const SliverFillRemaining(
+          SliverFillRemaining(
             hasScrollBody: false,
-            child: Center(child: Text('This mix is no longer available')),
+            child: Center(child: Text(S.current.mixNoLongerAvailable)),
           )
         else
           SongListSliver(

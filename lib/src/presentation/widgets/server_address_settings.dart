@@ -12,6 +12,7 @@ import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/current_server_id_provider.dart';
 import 'package:jplayer/src/providers/current_server_type_provider.dart';
 import 'package:jplayer/src/providers/server_addresses_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class ServerAddressSettings extends ConsumerWidget {
   const ServerAddressSettings({super.key});
@@ -49,14 +50,14 @@ class ServerAddressSettings extends ConsumerWidget {
       spacing: 4,
       children: [
         _AddressRow(
-          label: 'Home',
+          label: S.current.home,
           address: addresses.home,
           active: connection == ServerConnection.direct,
           muted: muted,
           actions: [
             _ActionIcon(
               icon: Icons.edit_outlined,
-              tooltip: 'Change home address',
+              tooltip: S.current.changeHomeAddress,
               onPressed: () => _editHome(context),
             ),
           ],
@@ -70,19 +71,19 @@ class ServerAddressSettings extends ConsumerWidget {
           )
         else
           _AddressRow(
-            label: 'Remote',
+            label: S.current.remote,
             address: remote,
             active: connection == ServerConnection.remote,
             muted: muted,
             actions: [
               _ActionIcon(
                 icon: Icons.edit_outlined,
-                tooltip: 'Change remote address',
+                tooltip: S.current.changeRemoteAddress,
                 onPressed: () => _edit(context),
               ),
               _ActionIcon(
                 icon: Icons.delete_outline,
-                tooltip: 'Remove remote address',
+                tooltip: S.current.removeRemoteAddress,
                 onPressed: () => unawaited(
                   ref.read(connectivityProvider.notifier).setRemote(null),
                 ),

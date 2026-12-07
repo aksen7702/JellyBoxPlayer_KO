@@ -9,6 +9,7 @@ import 'package:jplayer/src/presentation/widgets/app_checkbox.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/lidarr_connect_form.dart';
 import 'package:optional_features/lidarr.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 Future<void> showLidarrAddSheet(BuildContext context, LidarrTarget target) =>
     showFormModal<void>(
@@ -236,18 +237,17 @@ class _LidarrAddSheetState extends ConsumerState<LidarrAddSheet> {
                 TextButton(
                   onPressed: () => setState(() => _confirmingMonitor = false),
                   style: ModalFormActions.buttonStyle(context),
-                  child: const Text('Back'),
+                  child: Text(S.current.back),
                 ),
                 TextButton(
                   onPressed: _confirmMonitor,
                   style: ModalFormActions.buttonStyle(context, primary: true),
-                  child: const Text('Confirm'),
+                  child: Text(S.current.confirm),
                 ),
               ],
             ),
           ] else if (!connected) ...[
-            Text(
-              'Connect your Lidarr server first.',
+            Text(S.current.connectLidarrFirst,
               style: TextStyle(fontSize: 14, color: muted),
             ),
             const SizedBox(height: 8),
@@ -295,9 +295,8 @@ class _LidarrAddSheetState extends ConsumerState<LidarrAddSheet> {
                     label: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Monitor artist'),
-                        Text(
-                          'Lidarr will also monitor artist for new releases',
+                        Text(S.current.monitorArtist),
+                        Text(S.current.lidarrMonitorArtist,
                           style: TextStyle(fontSize: 13, color: muted),
                         ),
                       ],

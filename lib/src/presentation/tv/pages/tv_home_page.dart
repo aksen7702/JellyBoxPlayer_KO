@@ -19,6 +19,7 @@ import 'package:jplayer/src/presentation/widgets/offline_notice.dart';
 import 'package:jplayer/src/presentation/widgets/resume_set_button.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvHomePage extends ConsumerStatefulWidget {
   const TvHomePage({super.key});
@@ -211,7 +212,7 @@ class _TvHomePageState extends ConsumerState<TvHomePage> {
             )
           else ...[
             TvShelf(
-              title: 'Recently added',
+              title: S.current.recentlyAdded,
               items: ref.watch(recentlyAddedAlbumsProvider),
               imageFor: _image,
               subtitleFor: (item) => item.albumArtist,
@@ -222,7 +223,7 @@ class _TvHomePageState extends ConsumerState<TvHomePage> {
             ),
             if (!ref.watch(settingProvider(AppSetting.recentReleasesHidden)))
               TvReleaseShelf(
-                title: 'Recent releases',
+                title: S.current.recentReleases,
                 items: ref.watch(recentReleasesProvider),
                 onSelect: _openAlbum,
                 onLongSelect: _options(recentReleasesProvider),
@@ -232,7 +233,7 @@ class _TvHomePageState extends ConsumerState<TvHomePage> {
               settingProvider(AppSetting.generatedPlaylistsDisabled),
             ))
               TvShelf(
-                title: 'Made for you',
+                title: S.current.madeForYou,
                 items: ref.watch(todaysPlaylistItemsProvider),
                 imageFor: _image,
                 coverFor: _generatedCover,
@@ -241,7 +242,7 @@ class _TvHomePageState extends ConsumerState<TvHomePage> {
               ),
             if (resumePoints.isNotEmpty)
               TvShelf(
-                title: 'Jump back in',
+                title: S.current.jumpBackIn,
                 items: AsyncData([
                   for (final point in resumePoints) point.item,
                 ]),
@@ -257,7 +258,7 @@ class _TvHomePageState extends ConsumerState<TvHomePage> {
               ),
             if (!ref.watch(settingProvider(AppSetting.recentlyPlayedHidden)))
               TvShelf(
-                title: 'Recently played',
+                title: S.current.recentlyPlayed,
                 items: ref.watch(recentlyPlayedItemsProvider),
                 imageFor: _image,
                 subtitleFor: (item) => item.albumArtist,
@@ -272,7 +273,7 @@ class _TvHomePageState extends ConsumerState<TvHomePage> {
               ),
             if (!ref.watch(settingProvider(AppSetting.favouritesHidden)))
               TvShelf(
-                title: 'Favourites',
+                title: S.current.favourites,
                 items: ref.watch(homeFavouritesProvider),
                 imageFor: _image,
                 subtitleFor: (item) => item.albumArtist,
@@ -282,7 +283,7 @@ class _TvHomePageState extends ConsumerState<TvHomePage> {
                 emptyLabel: 'Like albums and playlists to see them here',
               ),
             TvShelf(
-              title: 'Playlists',
+              title: S.current.playlists,
               items: ref
                   .watch(homePlaylistsProvider)
                   .whenData(
@@ -301,7 +302,7 @@ class _TvHomePageState extends ConsumerState<TvHomePage> {
               onRetry: () => ref.invalidate(homePlaylistsProvider),
             ),
             TvShelf(
-              title: 'Frequently played',
+              title: S.current.frequentlyPlayed,
               items: ref.watch(frequentlyPlayedAlbumsProvider),
               imageFor: _image,
               subtitleFor: (item) => item.albumArtist,

@@ -17,6 +17,7 @@ import 'package:jplayer/src/presentation/widgets/lyrics_overlay.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvNowPlayingPage extends ConsumerStatefulWidget {
   const TvNowPlayingPage({super.key});
@@ -79,10 +80,10 @@ class _TvNowPlayingPageState extends ConsumerState<TvNowPlayingPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('Nothing is playing', style: TvTokens.title),
+              Text(S.current.nothingIsPlaying, style: TvTokens.title),
               const SizedBox(height: 20),
               TvButton(
-                label: 'Back',
+                label: S.current.back,
                 icon: Icons.arrow_back_rounded,
                 autofocus: true,
                 onSelect: () => Navigator.of(context).pop(),
@@ -679,8 +680,7 @@ class _QueueState extends ConsumerState<_Queue> {
                     crossAxisAlignment: CrossAxisAlignment.baseline,
                     textBaseline: TextBaseline.alphabetic,
                     children: [
-                      const Text(
-                        'Queue',
+                      Text(S.current.queue,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
@@ -714,7 +714,7 @@ class _QueueState extends ConsumerState<_Queue> {
           ),
           Expanded(
             child: queue.isEmpty
-                ? const Center(child: Text('Nothing in queue'))
+                ? Center(child: Text(S.current.nothingInQueue))
                 : ListView.builder(
                     controller: _scroll,
                     itemExtent: _rowHeight,

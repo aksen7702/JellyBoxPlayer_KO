@@ -15,6 +15,7 @@ import 'package:jplayer/src/presentation/widgets/app_checkbox.dart';
 import 'package:jplayer/src/presentation/widgets/app_text_input.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/smart_playlist/smart_modal_theme.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class SaveAsPlaylistForm extends ConsumerStatefulWidget {
   const SaveAsPlaylistForm({required this.playlist, super.key});
@@ -150,7 +151,7 @@ class _SaveAsPlaylistFormState extends ConsumerState<SaveAsPlaylistForm> {
               alignment: AlignmentDirectional.centerStart,
               child: AppCheckbox(
                 value: _isPublic,
-                label: const Text('Is public'),
+                label: Text(S.current.isPublic),
                 onChanged: (value) => setState(() => _isPublic = value),
               ),
             ),

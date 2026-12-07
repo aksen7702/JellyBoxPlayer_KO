@@ -10,6 +10,7 @@ import 'package:jplayer/src/core/audio/stream_preference.dart';
 import 'package:jplayer/src/core/audio/stream_target_profile.dart';
 import 'package:jplayer/src/data/backend/media_server_client.dart';
 import 'package:jplayer/src/data/backend/playback_report.dart';
+import 'package:jplayer/src/data/backend/stream_source.dart';
 import 'package:jplayer/src/data/providers/providers.dart';
 import 'package:jplayer/src/data/storages/cast_session_storage.dart';
 import 'package:jplayer/src/data/storages/playback_storage.dart';
@@ -29,6 +30,7 @@ import 'package:jplayer/src/domain/providers/resume_points_provider.dart';
 import 'package:jplayer/src/domain/providers/review_prompt_provider.dart';
 import 'package:jplayer/src/domain/providers/stream_preference_provider.dart';
 import 'package:jplayer/src/domain/providers/volume_provider.dart';
+import 'package:jplayer/src/domain/providers/youtube_provider.dart';
 import 'package:jplayer/src/providers/base_url_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/current_server_id_provider.dart';
@@ -672,7 +674,7 @@ class PlaybackNotifier extends StateNotifier<PlaybackState> {
     required int positionMs,
     bool? isPaused,
   }) {
-    if (song.isRadioStream) return;
+    if (song.isRadioStream || song.isYouTubeTrack) return;
     _startReported = true;
     _report(
       (client) => client.reportPlaybackStarted(
@@ -1070,13 +1072,25 @@ class PlaybackNotifier extends StateNotifier<PlaybackState> {
       if (_streamFallbackIds.contains(song.id)) {
         streamProfile = streamProfile.withoutHls();
       }
-      final resolved = await _ref
-          .read(mediaServerClientProvider)
-          .resolveStreamSource(
-            song,
-            playSessionId: playSessionId,
-            target: streamProfile,
-          );
+      StreamSource resolved;
+      if (song.isYouTubeTrack && song.youtubeVideoId != null) {
+        try {
+          resolved = await _ref
+              .read(youtubeServiceProvider)
+              .resolveAudioStream(song.youtubeVideoId!);
+        } on Object catch (error) {
+          debugPrint('[YouTube] Failed to resolve ${song.id}: $error');
+          return null;
+        }
+      } else {
+        resolved = await _ref
+            .read(mediaServerClientProvider)
+            .resolveStreamSource(
+              song,
+              playSessionId: playSessionId,
+              target: streamProfile,
+            );
+      }
       uri = resolved.uri;
       location = resolved.location;
       isHls = resolved.isHls;
@@ -1127,8 +1141,12 @@ class PlaybackNotifier extends StateNotifier<PlaybackState> {
     );
   }
 
-  Uri? _artUri(LibraryItem song, LibraryItem album) =>
-      _ref.read(imageServiceProvider).songArtUri(song, album: album);
+  Uri? _artUri(LibraryItem song, LibraryItem album) {
+    if (song.isYouTubeTrack && song.youtubeThumbUrl != null) {
+      return Uri.tryParse(song.youtubeThumbUrl!);
+    }
+    return _ref.read(imageServiceProvider).songArtUri(song, album: album);
+  }
 
   Future<void> seek(Duration position) async {
     final target = _target;

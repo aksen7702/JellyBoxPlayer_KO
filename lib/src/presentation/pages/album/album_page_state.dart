@@ -15,6 +15,7 @@ import 'package:jplayer/src/presentation/widgets/widgets.dart';
 import 'package:jplayer/src/providers/color_scheme_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 mixin AlbumPageState<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   LibraryItem get album;
@@ -82,7 +83,7 @@ mixin AlbumPageState<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   void showOfflineSnackBar() {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Not available offline')),
+      SnackBar(content: Text(S.current.notAvailableOffline)),
     );
   }
 
@@ -232,7 +233,7 @@ mixin AlbumPageState<T extends ConsumerStatefulWidget> on ConsumerState<T> {
           : null,
       trailing: HoverIconButton(
         icon: const Icon(Icons.play_arrow_outlined),
-        tooltip: 'Play disc',
+        tooltip: S.current.playDisc,
         color: headerColor,
         onPressed: () => _playDisc(section),
       ),
@@ -267,9 +268,9 @@ mixin AlbumPageState<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     }
 
     if (!loadFailed && !ref.watch(isOfflineProvider)) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.symmetric(vertical: 40),
-        child: Center(child: Text('No songs in this album')),
+        child: Center(child: Text(S.current.noSongsInAlbum)),
       );
     }
 
@@ -546,7 +547,7 @@ mixin AlbumPageState<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     final albums = ref.watch(similarAlbumsProvider(album.id)).valueOrNull;
     if (albums == null || albums.isEmpty) return const [];
     return _albumRowSlivers(
-      title: 'You may also like',
+      title: S.current.youMayAlsoLike,
       albums: albums,
       onLike: _onSuggestedAlbumLikePressed,
     );

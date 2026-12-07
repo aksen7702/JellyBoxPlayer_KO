@@ -28,6 +28,8 @@ class AutoMediaId {
   static const playlist = 'playlist';
   static const mix = 'mix';
   static const song = 'song';
+  static const youtube = 'youtube';
+  static const youtubePlaylist = 'youtube_playlist';
 
   static const Set<String> _plain = {
     root,
@@ -42,6 +44,7 @@ class AutoMediaId {
     artists,
     playlists,
     songs,
+    youtube,
   };
   static const Set<String> _withId = {
     artist,
@@ -50,8 +53,16 @@ class AutoMediaId {
     playlist,
     mix,
     song,
+    youtubePlaylist,
   };
-  static const Set<String> _sets = {artist, album, download, playlist, mix};
+  static const Set<String> _sets = {
+    artist,
+    album,
+    download,
+    playlist,
+    mix,
+    youtubePlaylist,
+  };
 
   final String type;
   final String? id;

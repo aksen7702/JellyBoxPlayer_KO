@@ -9,6 +9,7 @@ import 'package:jplayer/src/domain/providers/sleep_timer_provider.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class SleepTimerButton extends ConsumerWidget {
   const SleepTimerButton({this.color, this.iconSize, this.style, super.key});
@@ -26,7 +27,7 @@ class SleepTimerButton extends ConsumerWidget {
       selectedColor: Colors.redAccent,
       iconSize: iconSize,
       style: style,
-      tooltip: 'Sleep timer',
+      tooltip: S.current.sleepTimer,
       icon: const Icon(Icons.schedule),
       selectedIcon: const Icon(Icons.watch_later),
       isSelected: isActive,
@@ -186,7 +187,7 @@ class _SleepTimerFormState extends ConsumerState<SleepTimerForm> {
             TextButton(
               onPressed: _canSave ? _save : null,
               style: ModalFormActions.buttonStyle(context, primary: true),
-              child: const Text('Save'),
+              child: Text(S.current.save),
             ),
           ],
         ),

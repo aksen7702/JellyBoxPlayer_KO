@@ -9,6 +9,7 @@ import 'package:jplayer/src/presentation/widgets/adaptive_dialog_action.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class CollectionDownloadButtonKeys {
   const CollectionDownloadButtonKeys({
@@ -63,7 +64,7 @@ class _CollectionDownloadButtonState
       return HoverIconButton(
         key: widget.testKeys?.delete,
         onPressed: _preparing ? null : _cancel,
-        tooltip: 'Stop download',
+        tooltip: S.current.stopDownload,
         icon: SizedBox.square(
           dimension: 24,
           child: Stack(
@@ -144,12 +145,12 @@ class _CollectionDownloadButtonState
         actions: [
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('No'),
+            child: Text(S.current.no),
           ),
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(true),
             isDestructiveAction: true,
-            child: const Text('Yes'),
+            child: Text(S.current.yes),
           ),
         ],
       ),

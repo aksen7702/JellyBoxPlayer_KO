@@ -20,6 +20,7 @@ import 'package:jplayer/src/domain/providers/set_playback_provider.dart';
 import 'package:jplayer/src/domain/providers/smart_playlists_provider.dart';
 import 'package:jplayer/src/domain/providers/todays_playlists_provider.dart';
 import 'package:jplayer/src/domain/providers/user_playlists_provider.dart';
+import 'package:jplayer/src/domain/providers/youtube_provider.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
@@ -90,6 +91,7 @@ class CarContent {
         _lastSongsKey = null;
         _notifyChanged();
       })
+      ..listen(youtubePlaylistsProvider, (previous, next) => _notifyChanged())
       ..listen(currentLibraryProvider, (previous, next) => _notifyChanged())
       ..listen(carFilterProvider, (previous, next) => _notifyChanged())
       ..listen(isOfflineProvider, (previous, next) => _notifyChanged())
@@ -415,7 +417,50 @@ class CarContent {
         .filter(field: next.orderBy, desc: next.desc);
   }
 
+  List<CarEntry> youtubePlaylists() {
+    final playlists = _ref.read(youtubePlaylistsProvider);
+    final entries = <CarEntry>[];
+    for (final playlist in playlists) {
+      final item = playlist.toPlaylistLibraryItem();
+      _items[item.id] = item;
+      _songLists[setContext('youtube_playlist', item.id)] = playlist.tracks;
+      for (final track in playlist.tracks) {
+        _items[track.id] = track;
+      }
+      entries.add(
+        CarEntry(
+          item: item,
+          title: playlist.title,
+          subtitle: '${playlist.author} • ${playlist.tracks.length}',
+          artUri: playlist.thumbnailUrl != null
+              ? Uri.tryParse(playlist.thumbnailUrl!)
+              : null,
+        ),
+      );
+    }
+    return entries;
+  }
+
   Future<void> play(String type, String id, {String? songContext}) async {
+    if (type == 'youtube_playlist') {
+      final plId = id.startsWith('yt_pl:') ? id.substring(6) : id;
+      final playlist = _ref
+          .read(youtubePlaylistsProvider)
+          .where((p) => p.id == plId)
+          .firstOrNull;
+      if (playlist == null || playlist.tracks.isEmpty) return;
+      await _ref.read(playbackProvider.notifier).playingHere(() async {
+        await _ref
+            .read(playbackProvider.notifier)
+            .play(
+              playlist.tracks.first,
+              playlist.tracks,
+              playlist.toPlaylistLibraryItem(),
+            );
+      });
+      return;
+    }
+
     final item = await _resolve(type, id);
     if (item == null) return;
     final playback = _ref.read(setPlaybackProvider.notifier);
@@ -452,6 +497,33 @@ class CarContent {
   static String setContext(String type, String id) => '$type:$id';
 
   Future<List<CarEntry>> songsOf(String type, String id) async {
+    if (type == 'youtube_playlist') {
+      final plId = id.startsWith('yt_pl:') ? id.substring(6) : id;
+      final playlist = _ref
+          .read(youtubePlaylistsProvider)
+          .where((p) => p.id == plId)
+          .firstOrNull;
+      if (playlist == null) return const [];
+      _items[playlist.toPlaylistLibraryItem().id] =
+          playlist.toPlaylistLibraryItem();
+      for (final track in playlist.tracks) {
+        _items[track.id] = track;
+      }
+      _songLists[setContext(type, id)] = playlist.tracks;
+      return playlist.tracks
+          .map(
+            (track) => CarEntry(
+              item: track,
+              title: track.name,
+              subtitle: track.artistLabel,
+              artUri: track.youtubeThumbUrl != null
+                  ? Uri.tryParse(track.youtubeThumbUrl!)
+                  : null,
+            ),
+          )
+          .toList();
+    }
+
     final set = await _resolve(type, id);
     if (set == null) return const [];
     final playback = _ref.read(setPlaybackProvider.notifier);

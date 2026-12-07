@@ -13,6 +13,7 @@ import 'package:jplayer/src/presentation/widgets/shimmer.dart';
 import 'package:jplayer/src/presentation/widgets/song_list_sliver.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class OnRepeatPage extends ConsumerWidget {
   const OnRepeatPage({super.key});
@@ -33,7 +34,7 @@ class OnRepeatPage extends ConsumerWidget {
 
     return MixPageScaffold(
       name: UserPlaylist.onRepeat.name,
-      subtitle: 'Most played in the last 30 days',
+      subtitle: S.current.mostPlayedLast30Days,
       songs: items,
       coverImages: [if (onRepeat != null) imageService.itemImage(onRepeat)],
       isPlayLoading:
@@ -74,16 +75,16 @@ class OnRepeatPage extends ConsumerWidget {
         ...songs.when(
           data: (list) => [
             if (list.isEmpty)
-              const SliverFillRemaining(
+              SliverFillRemaining(
                 hasScrollBody: false,
                 child: Center(
-                  child: Text('Nothing played in the last 30 days.'),
+                  child: Text(S.current.nothingPlayedLast30Days),
                 ),
               )
             else if (shown.isEmpty)
-              const SliverFillRemaining(
+              SliverFillRemaining(
                 hasScrollBody: false,
-                child: Center(child: Text('No songs match.')),
+                child: Center(child: Text(S.current.noSongsMatch)),
               )
             else
               SongListSliver(

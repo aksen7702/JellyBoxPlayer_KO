@@ -24,6 +24,7 @@ import 'package:jplayer/src/presentation/widgets/widgets.dart';
 import 'package:jplayer/src/providers/color_scheme_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class PlaylistPage extends ConsumerStatefulWidget {
   const PlaylistPage({required this.playlist, super.key});
@@ -364,9 +365,9 @@ class _PlaylistPageState extends ConsumerState<PlaylistPage> {
             child: Center(child: Text("There's no songs yet.")),
           ),
         if (songs.isNotEmpty && shown.isEmpty)
-          const SliverFillRemaining(
+          SliverFillRemaining(
             hasScrollBody: false,
-            child: Center(child: Text('No songs match.')),
+            child: Center(child: Text(S.current.noSongsMatch)),
           ),
         SliverFixedExtentList.builder(
           itemExtent: SongRowView.numberedHeight,
@@ -396,7 +397,7 @@ class _PlaylistPageState extends ConsumerState<PlaylistPage> {
                     ContextMenuAction(
                       entry: ContextMenuEntry.removeFromPlaylist,
                       icon: const Icon(Icons.playlist_remove),
-                      label: const Text('Remove from playlist'),
+                      label: Text(S.current.removeFromPlaylist),
                       run: () => _onRemoveFromPlaylist(song),
                     ),
                   ...contextMenuActions(
@@ -433,7 +434,7 @@ class _PlaylistPageState extends ConsumerState<PlaylistPage> {
     final entryId = song.playlistItemId;
     if (entryId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Uff! Something went wrong...')),
+        SnackBar(content: Text(S.current.somethingWentWrong)),
       );
       return;
     }
@@ -444,7 +445,7 @@ class _PlaylistPageState extends ConsumerState<PlaylistPage> {
     unawaited(_getSongs());
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Successfully removed item from playlist')),
+      SnackBar(content: Text(S.current.removedFromPlaylist)),
     );
   }
 

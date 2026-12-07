@@ -8,6 +8,7 @@ import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
 import 'package:jplayer/src/providers/accounts_provider.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class ServersSettings extends ConsumerWidget {
   const ServersSettings({super.key});
@@ -31,9 +32,9 @@ class ServersSettings extends ConsumerWidget {
         if (ref.watch(
           serverCapabilitiesProvider.select((c) => c.multiLibrarySelection),
         ))
-          const SettingCheckbox(
+          SettingCheckbox(
             setting: AppSetting.multiLibrarySelection,
-            label: 'Allow multi-library selection',
+            label: S.current.allowMultiLibrarySelection,
           ),
         if (!device.isDesktop) ...[
           const SizedBox(height: 16),

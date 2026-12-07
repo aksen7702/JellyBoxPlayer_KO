@@ -95,13 +95,14 @@ dependencies:
   web_socket_channel: ^3.0.3
   flutter_volume_controller: ^2.0.2
   video_player: ^2.14.1
+  youtube_explode_dart: ^3.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   retrofit_generator: ^10.0.0
   build_runner: ^2.6.0
-  freezed: ^3.2.0
+  freezed: ^4.0.1
   json_serializable: ^6.10.0
   very_good_analysis: ^10.2.0
   test: ^1.27.0

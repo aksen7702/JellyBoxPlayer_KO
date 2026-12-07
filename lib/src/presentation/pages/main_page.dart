@@ -22,6 +22,7 @@ import 'package:jplayer/src/providers/auth_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/server_addresses_provider.dart';
 import 'package:updatify_flutter/updatify_flutter.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class MainPage extends ConsumerStatefulWidget {
   const MainPage({
@@ -47,10 +48,10 @@ class _MainPageState extends ConsumerState<MainPage> {
   static const _browseBranch = 1;
 
   Set<(IconData, String)> get _menuItems => {
-    (Icons.home_outlined, 'Home'),
-    (JPlayer.play_circle_outlined, 'Browse'),
-    (JPlayer.settings, 'Settings'),
-    (JPlayer.download, 'Downloads'),
+    (Icons.home_outlined, S.current.home),
+    (JPlayer.play_circle_outlined, S.current.browse),
+    (JPlayer.settings, S.current.settings),
+    (JPlayer.download, S.current.downloads),
   };
 
   Widget _collapseButton(bool collapsed) {
@@ -73,7 +74,7 @@ class _MainPageState extends ConsumerState<MainPage> {
     final button = RailItemButton(
       onPressed: () => _navigateToItem(_supportBranch),
       icon: const Icon(Icons.help_outline),
-      label: const Text('Support'),
+      label: Text(S.current.support),
       foregroundColor: selected
           ? _theme.colorScheme.primary
           : _theme.colorScheme.onPrimary,
@@ -83,7 +84,7 @@ class _MainPageState extends ConsumerState<MainPage> {
     );
 
     return RailTooltip(
-      message: 'Support',
+      message: S.current.support,
       enabled: collapsed,
       child: button,
     );
@@ -93,14 +94,14 @@ class _MainPageState extends ConsumerState<MainPage> {
     final button = RailItemButton(
       onPressed: () => _pushOnce(Routes.devQueues),
       icon: const Icon(Icons.bug_report_outlined),
-      label: const Text('Dev'),
+      label: Text(S.current.dev),
       foregroundColor: _theme.colorScheme.onPrimary,
       fontSize: 16,
       horizontalPadding: 30,
     );
 
     return RailTooltip(
-      message: 'Saved queues (debug)',
+      message: S.current.savedQueuesDebug,
       enabled: collapsed,
       child: button,
     );
@@ -110,14 +111,14 @@ class _MainPageState extends ConsumerState<MainPage> {
     final button = RailItemButton(
       onPressed: ref.read(authProvider.notifier).logout,
       icon: const Icon(JPlayer.log_out),
-      label: const Text('Log out'),
+      label: Text(S.current.logOut),
       foregroundColor: _theme.colorScheme.onPrimary,
       fontSize: 16,
       horizontalPadding: 30,
     );
 
     return RailTooltip(
-      message: 'Log out',
+      message: S.current.logOut,
       enabled: collapsed,
       child: button,
     );

@@ -57,7 +57,7 @@ class PlaybackToggles {
     final state = _ref.read(playbackProvider);
     final index = state.currentMediaIndex;
     final song = index == null ? null : state.songs.elementAtOrNull(index);
-    if (song == null || song.isRadioStream || _ref.read(isOfflineProvider)) {
+    if (song == null || song.isRadioStream || song.isYouTubeTrack || _ref.read(isOfflineProvider)) {
       debugPrint(
         '[InstantMix] skipped: song=${song?.id} '
         'radio=${song?.isRadioStream} offline=${_ref.read(isOfflineProvider)}',

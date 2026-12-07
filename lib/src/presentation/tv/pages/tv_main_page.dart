@@ -15,6 +15,7 @@ import 'package:jplayer/src/presentation/tv/tv_tokens.dart';
 import 'package:jplayer/src/presentation/tv/widgets/widgets.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvMainPage extends ConsumerStatefulWidget {
   const TvMainPage({required this.shell, super.key});
@@ -218,14 +219,14 @@ class _TvMainPageState extends ConsumerState<TvMainPage> {
               items: [
                 TvRailItem(
                   icon: Icons.home_outlined,
-                  label: 'Home',
+                  label: S.current.home,
                   selected: widget.shell.currentIndex == 0,
                   focusNode: _homeNode,
                   onSelect: _goHome,
                 ),
                 TvRailItem(
                   icon: Icons.grid_view_rounded,
-                  label: 'Browse',
+                  label: S.current.browse,
                   selected: widget.shell.currentIndex == _browseBranch,
                   onSelect: () => widget.shell.goBranch(
                     _browseBranch,
@@ -234,20 +235,20 @@ class _TvMainPageState extends ConsumerState<TvMainPage> {
                 ),
                 TvRailItem(
                   icon: JPlayer.play_circle_outlined,
-                  label: 'Now playing',
+                  label: S.current.nowPlaying,
                   onSelect: () => context.pushNamed(Routes.nowPlaying.name),
                 ),
               ],
               footer: [
                 TvRailItem(
                   icon: Icons.settings_outlined,
-                  label: 'Settings',
+                  label: S.current.settings,
                   selected: widget.shell.currentIndex == _settingsBranch,
                   onSelect: () => widget.shell.goBranch(_settingsBranch),
                 ),
                 TvRailItem(
                   icon: JPlayer.log_out,
-                  label: 'Sign out',
+                  label: S.current.signOut,
                   focusNode: _signOutNode,
                   onSelect: () =>
                       unawaited(ref.read(authProvider.notifier).logout()),
@@ -294,7 +295,7 @@ class _OfflineScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ColoredBox(
+    return ColoredBox(
       color: TvTokens.pageBackground,
       child: Center(
         child: Column(
@@ -304,8 +305,7 @@ class _OfflineScreen extends StatelessWidget {
             SizedBox(height: 20),
             Text("You're offline", style: TvTokens.title),
             SizedBox(height: 8),
-            Text(
-              'JellyBox will reconnect when your server is reachable.',
+            Text(S.current.jellyBoxWillReconnect,
               style: TextStyle(fontSize: 15, color: Colors.white70),
             ),
           ],

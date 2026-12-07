@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/src/core/shaders/shaders.dart';
 import 'package:jplayer/src/domain/providers/shader_config_provider.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class StudioTuningPanel extends ConsumerWidget {
   const StudioTuningPanel({required this.shader, super.key});
@@ -43,7 +44,7 @@ class StudioTuningPanel extends ConsumerWidget {
                       onPressed: notifier.reset,
                       color: Colors.white,
                       iconSize: 18,
-                      tooltip: 'Reset',
+                      tooltip: S.current.reset,
                       icon: const Icon(Icons.restart_alt),
                     ),
                     HoverIconButton(
@@ -52,7 +53,7 @@ class StudioTuningPanel extends ConsumerWidget {
                               false,
                       color: Colors.white,
                       iconSize: 18,
-                      tooltip: 'Close',
+                      tooltip: S.current.close,
                       icon: const Icon(Icons.close),
                     ),
                   ],

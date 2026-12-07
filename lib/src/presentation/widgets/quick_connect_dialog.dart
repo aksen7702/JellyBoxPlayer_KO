@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/src/presentation/widgets/adaptive_dialog_action.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class QuickConnectDialog extends ConsumerStatefulWidget {
   const QuickConnectDialog({required this.code, super.key});
@@ -48,7 +49,7 @@ class _QuickConnectDialogState extends ConsumerState<QuickConnectDialog> {
     final theme = Theme.of(context);
 
     return AlertDialog.adaptive(
-      title: const Text('Quick Connect'),
+      title: Text(S.current.quickConnect),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -99,8 +100,7 @@ class _QuickConnectDialogState extends ConsumerState<QuickConnectDialog> {
               ),
               const SizedBox(width: 10),
               Flexible(
-                child: Text(
-                  'Waiting for approval',
+                child: Text(S.current.waitingForApproval,
                   style: theme.textTheme.bodySmall,
                 ),
               ),
@@ -112,7 +112,7 @@ class _QuickConnectDialogState extends ConsumerState<QuickConnectDialog> {
         AdaptiveDialogAction(
           onPressed: _cancel,
           isDefaultAction: true,
-          child: const Text('Cancel'),
+          child: Text(S.current.cancel),
         ),
       ],
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class LinkPrivacySheet extends StatelessWidget {
   const LinkPrivacySheet({super.key});
@@ -95,7 +96,7 @@ class LinkPrivacySheet extends StatelessWidget {
             child: TextButton(
               onPressed: () => Navigator.of(context).pop(),
               style: ModalFormActions.buttonStyle(context, primary: true),
-              child: const Text('Got it'),
+              child: Text(S.current.gotIt),
             ),
           ),
         ],

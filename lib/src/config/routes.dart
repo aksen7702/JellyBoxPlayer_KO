@@ -36,7 +36,9 @@ enum Routes {
   homePlaylist('playlist'),
   homeFavourites('favourites'),
   homeFavouriteSongs('favourite-songs'),
-  homeOnRepeat('on-repeat');
+  homeOnRepeat('on-repeat'),
+  youtube('youtube'),
+  homeYoutube('youtube');
 
   const Routes(this.path);
 
@@ -60,6 +62,7 @@ String branchAwareName(BuildContext context, Routes route) {
     Routes.favouriteSongs => Routes.homeFavouriteSongs.name,
     Routes.onRepeat => Routes.homeOnRepeat.name,
     Routes.instantMix => Routes.homeInstantMix.name,
+    Routes.youtube => Routes.homeYoutube.name,
     _ => route.name,
   };
 }

@@ -8,6 +8,7 @@ import 'package:jplayer/src/domain/providers/providers.dart';
 import 'package:jplayer/src/presentation/tv/tv_tokens.dart';
 import 'package:jplayer/src/presentation/tv/widgets/widgets.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvSettingsPage extends ConsumerWidget {
   const TvSettingsPage({super.key});
@@ -34,12 +35,12 @@ class TvSettingsPage extends ConsumerWidget {
         vertical: TvTokens.pagePaddingV,
       ),
       children: [
-        const Text('Settings', style: TvTokens.title),
+        Text(S.current.settings, style: TvTokens.title),
         const SizedBox(height: 24),
-        const Text('Player', style: TvTokens.sectionTitle),
+        Text(S.current.player, style: TvTokens.sectionTitle),
         const SizedBox(height: 8),
         _TvSwitchRow(
-          label: 'Show mini player',
+          label: S.current.showMiniPlayer,
           value: miniPlayer,
           autofocus: true,
           onChanged: (show) =>
@@ -47,7 +48,7 @@ class TvSettingsPage extends ConsumerWidget {
         ),
         const SizedBox(height: 8),
         _TvSwitchRow(
-          label: 'Save lyrics state',
+          label: S.current.saveLyricsState,
           value: rememberLyrics,
           onChanged: (remember) {
             settings
@@ -60,7 +61,7 @@ class TvSettingsPage extends ConsumerWidget {
         ),
         const SizedBox(height: 8),
         _TvChoiceRow<double>(
-          label: 'Lyrics text size',
+          label: S.current.lyricsTextSize,
           value: (lyricsTextSize / 10).round() * 10.0,
           options: [
             for (
@@ -75,10 +76,10 @@ class TvSettingsPage extends ConsumerWidget {
               settings.setNumber(AppSetting.lyricsTextSize, size),
         ),
         const SizedBox(height: 24),
-        const Text('Home', style: TvTokens.sectionTitle),
+        Text(S.current.home, style: TvTokens.sectionTitle),
         const SizedBox(height: 8),
         _TvSwitchRow(
-          label: 'Show recently played row',
+          label: S.current.showRecentlyPlayedRow,
           value: !recentlyPlayedHidden,
           onChanged: (show) => settings.setEnabled(
             AppSetting.recentlyPlayedHidden,
@@ -86,10 +87,10 @@ class TvSettingsPage extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 24),
-        const Text('Browse', style: TvTokens.sectionTitle),
+        Text(S.current.browse, style: TvTokens.sectionTitle),
         const SizedBox(height: 8),
         _TvChoiceRow<ItemList>(
-          label: 'Default browse tab',
+          label: S.current.defaultBrowseTab,
           value: browseTab,
           options: ItemList.values,
           labelFor: searchCategoryLabel,
@@ -102,7 +103,7 @@ class TvSettingsPage extends ConsumerWidget {
           const SizedBox(height: 8),
           if (account == null)
             _TvActionRow(
-              label: 'Connect',
+              label: S.current.connect,
               detail: 'Type a code on your phone',
               icon: Icons.cloud_outlined,
               onSelect: () => _connect(context),
@@ -114,7 +115,7 @@ class TvSettingsPage extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             _TvActionRow(
-              label: 'Disconnect',
+              label: S.current.disconnect,
               icon: Icons.logout_rounded,
               onSelect: () =>
                   unawaited(ref.read(cloudProvider.notifier).signOut()),
@@ -122,7 +123,7 @@ class TvSettingsPage extends ConsumerWidget {
           ],
           const SizedBox(height: 8),
           _TvActionRow(
-            label: 'Device name',
+            label: S.current.deviceName,
             detail: deviceName,
             icon: Icons.tv_outlined,
             onSelect: () => unawaited(TvDeviceNameDialog.show(context)),
@@ -136,7 +137,7 @@ class TvSettingsPage extends ConsumerWidget {
     final linked = await TvLinkDialog.show(context);
     if (linked && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Connected to Jellybox Link')),
+        SnackBar(content: Text(S.current.connectedToJellyboxLink)),
       );
     }
   }

@@ -9,6 +9,7 @@ import 'package:jplayer/src/presentation/tv/widgets/tv_focusable.dart';
 import 'package:jplayer/src/presentation/tv/widgets/tv_link_dialog.dart';
 import 'package:jplayer/src/presentation/widgets/playback_target_picker.dart';
 import 'package:optional_features/jellybox_cloud.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvPlayOnDialog extends ConsumerStatefulWidget {
   const TvPlayOnDialog({super.key});
@@ -79,14 +80,13 @@ class _TvPlayOnDialogState extends ConsumerState<TvPlayOnDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Play on',
+              Text(S.current.playOn,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 14),
               _DeviceRow(
                 icon: Icons.tv_rounded,
-                title: 'This TV',
+                title: S.current.thisTv,
                 subtitle: onThisTv ? 'Playing' : null,
                 selected: onThisTv,
                 autofocus: onThisTv,
@@ -95,8 +95,8 @@ class _TvPlayOnDialogState extends ConsumerState<TvPlayOnDialog> {
               if (ref.watch(cloudAvailableProvider) && cloud.account == null)
                 _DeviceRow(
                   icon: Icons.cloud_off_outlined,
-                  title: 'Jellybox Link not connected',
-                  subtitle: 'Connect to play on your other devices',
+                  title: S.current.jellyboxLinkNotConnected,
+                  subtitle: S.current.connectToPlayOtherDevices,
                   onSelect: () => unawaited(_connect()),
                 ),
               for (final device in cloud.targets)
@@ -115,10 +115,9 @@ class _TvPlayOnDialogState extends ConsumerState<TvPlayOnDialog> {
                       : () => unawaited(_handOffTo(device)),
                 ),
               if (cloud.account != null && cloud.targets.isEmpty)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.fromLTRB(14, 4, 14, 8),
-                  child: Text(
-                    'No other devices are signed in to Jellybox Link.',
+                  child: Text(S.current.noOtherLinkDevices,
                     style: TvTokens.caption,
                   ),
                 ),

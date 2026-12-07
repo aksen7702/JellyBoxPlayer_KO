@@ -17,6 +17,7 @@ import 'package:jplayer/src/presentation/widgets/shimmer.dart';
 import 'package:jplayer/src/presentation/widgets/song_list_sliver.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class GeneratedPlaylistPage extends ConsumerWidget {
   const GeneratedPlaylistPage({required this.playlist, super.key});
@@ -93,9 +94,9 @@ class GeneratedPlaylistPage extends ConsumerWidget {
       ],
       slivers: [
         if (items.isNotEmpty && shown.isEmpty)
-          const SliverFillRemaining(
+          SliverFillRemaining(
             hasScrollBody: false,
-            child: Center(child: Text('No songs match.')),
+            child: Center(child: Text(S.current.noSongsMatch)),
           )
         else if (items.isNotEmpty)
           SongListSliver(

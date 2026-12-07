@@ -15,6 +15,7 @@ import 'package:jplayer/src/presentation/tv/widgets/widgets.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/context_menu.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvArtistPage extends ConsumerStatefulWidget {
   const TvArtistPage({required this.artist, super.key});
@@ -142,7 +143,7 @@ class _TvArtistPageState extends ConsumerState<TvArtistPage> {
           : '${_albums.length} ${_albums.length == 1 ? 'album' : 'albums'}',
       actions: [
         TvButton(
-          label: 'Play',
+          label: S.current.play,
           icon: Icons.play_arrow_rounded,
           primary: true,
           autofocus: true,
@@ -172,10 +173,10 @@ class _TvArtistPageState extends ConsumerState<TvArtistPage> {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            const Text('Could not load albums', style: TvTokens.caption),
+            Text(S.current.couldNotLoadAlbums, style: TvTokens.caption),
             const SizedBox(width: 16),
             TvButton(
-              label: 'Retry',
+              label: S.current.retry,
               icon: Icons.refresh,
               onSelect: () {
                 setState(() {
@@ -196,14 +197,14 @@ class _TvArtistPageState extends ConsumerState<TvArtistPage> {
       padding: const EdgeInsets.only(bottom: TvTokens.pagePaddingV),
       children: [
         if (_albums.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(16),
-            child: Text('No albums', style: TvTokens.caption),
+            child: Text(S.current.noAlbums, style: TvTokens.caption),
           )
         else ...[
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(16, 0, 16, 4),
-            child: Text('Albums', style: TvTokens.sectionTitle),
+            child: Text(S.current.albums, style: TvTokens.sectionTitle),
           ),
           TvCardGrid(
             itemCount: _albums.length,
@@ -223,7 +224,7 @@ class _TvArtistPageState extends ConsumerState<TvArtistPage> {
         ],
         if (_appearsOn.isNotEmpty)
           TvShelf(
-            title: 'Appears on',
+            title: S.current.appearsOn,
             items: AsyncData(_appearsOn),
             horizontalPadding: 16,
             imageFor: cover,

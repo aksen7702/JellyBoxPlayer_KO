@@ -20,6 +20,7 @@ import 'package:jplayer/src/presentation/widgets/labeled_text_field.dart';
 import 'package:jplayer/src/providers/diagnostics_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
 import 'package:palette_generator/palette_generator.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 Future<void> showPlaylistCoverEditor(
   BuildContext context,
@@ -434,7 +435,7 @@ class _PlaylistCoverEditorState extends ConsumerState<PlaylistCoverEditor> {
             right: 8,
             bottom: 8,
             child: IconButton(
-              tooltip: 'Shuffle',
+              tooltip: S.current.shuffle,
               style: IconButton.styleFrom(
                 backgroundColor: AppColors.from(context).scrim,
                 foregroundColor: AppColors.from(context).onScrim,
@@ -510,13 +511,13 @@ class _PlaylistCoverEditorState extends ConsumerState<PlaylistCoverEditor> {
         TextButton(
           onPressed: _busy ? null : _reset,
           style: ModalFormActions.buttonStyle(context),
-          child: const Text('Use original'),
+          child: Text(S.current.useOriginal),
         ),
       const Spacer(),
       TextButton(
         onPressed: () => Navigator.of(context).pop(),
         style: ModalFormActions.buttonStyle(context),
-        child: const Text('Cancel'),
+        child: Text(S.current.cancel),
       ),
       const SizedBox(width: 8),
       TextButton(
@@ -527,7 +528,7 @@ class _PlaylistCoverEditorState extends ConsumerState<PlaylistCoverEditor> {
                 dimension: 16,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
-            : const Text('Save'),
+            : Text(S.current.save),
       ),
     ],
   );

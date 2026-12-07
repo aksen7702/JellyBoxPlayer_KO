@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:jplayer/src/presentation/pages/settings/support_settings.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class SupportPage extends StatelessWidget {
   const SupportPage({super.key});
@@ -20,8 +21,7 @@ class SupportPage extends StatelessWidget {
         horizontalPadding: horizontalPadding,
         child: Row(
           children: [
-            Text(
-              'Support',
+            Text(S.current.support,
               style: TextStyle(
                 fontSize: device.isMobile ? 22 : 26,
                 fontWeight: FontWeight.w600,

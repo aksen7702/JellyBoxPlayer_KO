@@ -11,13 +11,14 @@ import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
 import 'package:jplayer/src/presentation/widgets/play_button.dart';
 import 'package:jplayer/src/presentation/widgets/sort_menu_button.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 Map<PlaylistSongSort, String> playlistSortOptions(
   String defaultLabel, {
   bool ratings = false,
 }) => {
   PlaylistSongSort.playlistOrder: defaultLabel,
-  PlaylistSongSort.title: 'Title',
+  PlaylistSongSort.title: S.current.title,
   PlaylistSongSort.artist: 'Artist',
   PlaylistSongSort.album: 'Album',
   if (ratings) PlaylistSongSort.rating: 'Rating',
@@ -148,7 +149,7 @@ class _PlaylistControlsState extends State<PlaylistControls>
             iconSize: 20,
             icon: const Icon(JPlayer.mix),
             color: Theme.of(context).colorScheme.onPrimary,
-            tooltip: 'Shuffle play',
+            tooltip: S.current.shufflePlay,
             onPressed: widget.isPlayLoading ? null : widget.onShuffle,
           ),
           ?widget.resume,
@@ -218,7 +219,7 @@ class _PlaylistControlsState extends State<PlaylistControls>
     key: _searchButtonKey,
     icon: const Icon(JPlayer.search),
     color: Theme.of(context).colorScheme.onPrimary,
-    tooltip: 'Search',
+    tooltip: S.current.search,
     onPressed: _openSearch,
   );
 
@@ -279,7 +280,7 @@ class _PlaylistControlsState extends State<PlaylistControls>
         width: 34,
         height: 34,
       ),
-      hintText: 'Search',
+      hintText: S.current.search,
       hintStyle: const TextStyle(fontSize: 14, height: 1.2),
     ),
   );

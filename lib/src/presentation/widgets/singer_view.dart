@@ -3,6 +3,7 @@ import 'package:jplayer/resources/j_player_icons.dart';
 import 'package:jplayer/resources/resources.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
 import 'package:responsive_builder/responsive_builder.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class SingerView extends StatelessWidget {
   const SingerView({
@@ -38,8 +39,7 @@ class SingerView extends StatelessWidget {
         ),
         maxLines: 1,
       ),
-      subtitle: Text(
-        'Artist',
+      subtitle: Text(S.current.artist,
         style: TextStyle(
           fontSize: isTablet ? 16 : 12,
           height: 1.2,

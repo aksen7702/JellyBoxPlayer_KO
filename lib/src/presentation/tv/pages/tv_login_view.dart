@@ -5,6 +5,7 @@ import 'package:jplayer/src/presentation/pages/login_page.dart';
 import 'package:jplayer/src/presentation/tv/tv_tokens.dart';
 import 'package:jplayer/src/presentation/tv/widgets/widgets.dart';
 import 'package:jplayer/src/presentation/widgets/login_logo.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvLoginView extends StatelessWidget {
   const TvLoginView({required this.state, super.key});
@@ -31,8 +32,7 @@ class TvLoginView extends StatelessWidget {
                     productName: state.serverProductName,
                   ),
                   const SizedBox(height: 28),
-                  const Text(
-                    'Sign in to your music server',
+                  Text(S.current.signInToMusicServer,
                     style: TvTokens.title,
                   ),
                   const SizedBox(height: 10),
@@ -61,14 +61,14 @@ class TvLoginView extends StatelessWidget {
                       _serverField(context),
                       const SizedBox(height: 14),
                       TvTextField(
-                        label: 'Login',
+                        label: S.current.login,
                         controller: state.loginController,
                         keyboardType: TextInputType.text,
                         textInputAction: TextInputAction.next,
                       ),
                       const SizedBox(height: 14),
                       TvTextField(
-                        label: 'Password',
+                        label: S.current.password,
                         controller: state.passwordController,
                         obscureText: true,
                         keyboardType: TextInputType.visiblePassword,
@@ -91,7 +91,7 @@ class TvLoginView extends StatelessWidget {
                         children: [
                           Expanded(
                             child: TvButton(
-                              label: 'Sign in',
+                              label: S.current.signIn,
                               primary: true,
                               onSelect: () => unawaited(state.signIn()),
                             ),
@@ -100,7 +100,7 @@ class TvLoginView extends StatelessWidget {
                             const SizedBox(width: 12),
                             Expanded(
                               child: TvButton(
-                                label: 'Quick Connect',
+                                label: S.current.quickConnect,
                                 icon: Icons.phonelink_rounded,
                                 onSelect: () =>
                                     unawaited(state.signInWithQuickConnect()),
@@ -124,7 +124,7 @@ class TvLoginView extends StatelessWidget {
     final server = state.selectedServer;
     if (server == null) {
       return TvTextField(
-        label: 'Server URL',
+        label: S.current.serverUrl,
         controller: state.serverUrlController,
         focusNode: state.serverUrlFocusNode,
         keyboardType: TextInputType.url,
@@ -143,8 +143,7 @@ class TvLoginView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Server',
+        Text(S.current.server,
           style: TextStyle(fontSize: 13, color: Colors.white70),
         ),
         const SizedBox(height: 6),
@@ -189,7 +188,7 @@ class TvLoginView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                const Text('Edit', style: TvTokens.caption),
+                Text(S.current.edit, style: TvTokens.caption),
               ],
             ),
           ),

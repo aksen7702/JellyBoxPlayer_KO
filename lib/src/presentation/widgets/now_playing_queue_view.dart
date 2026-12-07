@@ -9,6 +9,7 @@ import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/context_menu.dart';
 import 'package:jplayer/src/presentation/widgets/rating_stars.dart';
 import 'package:jplayer/src/presentation/widgets/song_row_view.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 const _dragBlur = 8.0;
 const _dividerHeight = 28.0;
@@ -98,7 +99,7 @@ class _NowPlayingQueueViewState extends ConsumerState<NowPlayingQueueView> {
   void _showOfflineNotice() {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('This action needs a connection')),
+      SnackBar(content: Text(S.current.actionNeedsConnection)),
     );
   }
 
@@ -207,8 +208,7 @@ class _InfinitePlayDivider extends StatelessWidget {
                 children: [
                   Icon(Icons.all_inclusive, size: 14, color: color),
                   const SizedBox(width: 6),
-                  Text(
-                    'Infinite playback',
+                  Text(S.current.infinitePlayback,
                     style: TextStyle(
                       fontSize: 12,
                       color: color,
@@ -288,7 +288,7 @@ class _QueueRowState extends ConsumerState<_QueueRow> {
     ContextMenuAction(
       entry: ContextMenuEntry.removeFromQueue,
       icon: const Icon(Icons.remove_circle_outline),
-      label: const Text('Remove from queue'),
+      label: Text(S.current.removeFromQueue),
       run: widget.onRemove,
     ),
     ...contextMenuActions(

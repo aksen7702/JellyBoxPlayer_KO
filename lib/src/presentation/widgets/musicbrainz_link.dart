@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jplayer/resources/resources.dart';
 import 'package:jplayer/src/domain/providers/musicbrainz_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class MusicBrainzLink extends ConsumerWidget {
   const MusicBrainzLink({required this.barcode, this.artistName, super.key});
@@ -38,14 +39,14 @@ class MusicBrainzLink extends ConsumerWidget {
         _badge(),
         const SizedBox(width: 6),
         if (url == null) ...[
-          Text('Looking up on MusicBrainz', style: style),
+          Text(S.current.lookingUpMusicBrainz, style: style),
           const SizedBox(width: 6),
           SizedBox.square(
             dimension: 10,
             child: CircularProgressIndicator(strokeWidth: 1.5, color: color),
           ),
         ] else ...[
-          Text('View on MusicBrainz', style: style),
+          Text(S.current.viewOnMusicBrainz, style: style),
           const SizedBox(width: 4),
           Icon(Icons.open_in_new, size: 12, color: color),
         ],

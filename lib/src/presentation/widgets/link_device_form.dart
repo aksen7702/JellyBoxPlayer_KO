@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/src/domain/providers/cloud_provider.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/labeled_text_field.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class LinkDeviceForm extends ConsumerStatefulWidget {
   const LinkDeviceForm({
@@ -68,7 +69,7 @@ class _LinkDeviceFormState extends ConsumerState<LinkDeviceForm> {
               child: TextButton(
                 onPressed: () => Navigator.of(context).pop(true),
                 style: ModalFormActions.buttonStyle(context),
-                child: const Text('Done'),
+                child: Text(S.current.done),
               ),
             ),
           ] else ...[
@@ -80,7 +81,7 @@ class _LinkDeviceFormState extends ConsumerState<LinkDeviceForm> {
             const SizedBox(height: 16),
             LabeledTextField(
               controller: _code,
-              label: 'Code',
+              label: S.current.code,
               placeholder: 'ABCD-EFGH',
               autofocus: true,
               textInputAction: TextInputAction.done,

@@ -5,6 +5,7 @@ import 'package:jplayer/src/core/telemetry/telemetry.dart';
 import 'package:jplayer/src/domain/providers/providers.dart';
 import 'package:jplayer/src/presentation/pages/settings/settings_controls.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class IntegrationsSettings extends ConsumerWidget {
   const IntegrationsSettings({super.key});
@@ -22,13 +23,13 @@ class IntegrationsSettings extends ConsumerWidget {
         const SettingsGroupHeader('Discord'),
         SettingCheckbox(
           setting: AppSetting.discordRichPresence,
-          label: 'Share what I am listening to on Discord',
+          label: S.current.shareOnDiscord,
           onEnabled: () => Telemetry.integrationConnected('discord'),
         ),
         if (ref.watch(settingProvider(AppSetting.discordRichPresence))) ...[
-          const SettingCheckbox(
+          SettingCheckbox(
             setting: AppSetting.discordAlbumArt,
-            label: 'Show album covers on Discord',
+            label: S.current.showAlbumCoversDiscord,
           ),
           const SettingNote(
             'Covers are looked up on MusicBrainz by album and '
@@ -38,9 +39,9 @@ class IntegrationsSettings extends ConsumerWidget {
         ],
       ],
       const SettingsGroupHeader('fanart.tv'),
-      const SettingCheckbox(
+      SettingCheckbox(
         setting: AppSetting.fanartArtistBackgrounds,
-        label: 'Show fanart.tv backgrounds on artist pages',
+        label: S.current.showFanartBackgrounds,
       ),
       if (ref.watch(settingProvider(AppSetting.fanartArtistBackgrounds)))
         const FanartSettings(),

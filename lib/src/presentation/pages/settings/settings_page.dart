@@ -12,6 +12,7 @@ import 'package:jplayer/src/presentation/pages/settings/settings_section.dart';
 import 'package:jplayer/src/presentation/pages/settings/support_settings.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 export 'settings_section.dart';
 
@@ -62,8 +63,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   right: contentPadding.right,
                   bottom: 20,
                 ),
-                child: Text(
-                  'Settings',
+                child: Text(S.current.settings,
                   style: TextStyle(
                     fontSize: device.isMobile ? 24 : 36,
                     fontWeight: FontWeight.w600,

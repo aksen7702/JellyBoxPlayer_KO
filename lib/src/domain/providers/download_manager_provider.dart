@@ -69,7 +69,7 @@ class DownloadManager {
 
   Future<void> downloadSong(LibraryItem song) =>
       _attempt('downloadSong', () async {
-        if (song.isRadioStream || _blocked()) return;
+        if (song.isRadioStream || song.isYouTubeTrack || _blocked()) return;
         final client = _client();
         final fetched = await _downloadSongFile(song, client);
         if (fetched == null) return;

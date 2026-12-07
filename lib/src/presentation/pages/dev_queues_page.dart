@@ -8,6 +8,7 @@ import 'package:jplayer/src/domain/providers/resume_points_provider.dart';
 import 'package:jplayer/src/presentation/pages/queue_cache_page.dart';
 import 'package:jplayer/src/presentation/widgets/resume_set_button.dart';
 import 'package:jplayer/src/providers/current_server_id_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 final _allResumePointsProvider = FutureProvider.autoDispose<List<ResumePoint>>(
   (ref) {
@@ -46,12 +47,12 @@ class DevQueuesPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Saved queues'),
+        title: Text(S.current.savedQueues),
         actions: [
           IconButton(
             onPressed: () => _refresh(ref),
             icon: const Icon(Icons.refresh),
-            tooltip: 'Refresh',
+            tooltip: S.current.refresh,
           ),
         ],
       ),
@@ -62,16 +63,16 @@ class DevQueuesPage extends ConsumerWidget {
           _liveQueue(theme, playback),
           _header(theme, 'Restore snapshot (SharedPreferences)'),
           snapshot.when(
-            loading: () => const ListTile(title: Text('Loading…')),
+            loading: () => ListTile(title: Text(S.current.loading)),
             error: (error, _) => ListTile(title: Text('$error')),
             data: (saved) => _snapshot(theme, saved),
           ),
           _header(theme, 'Resume points (downloads.db)'),
           points.when(
-            loading: () => const ListTile(title: Text('Loading…')),
+            loading: () => ListTile(title: Text(S.current.loading)),
             error: (error, _) => ListTile(title: Text('$error')),
             data: (list) => list.isEmpty
-                ? const ListTile(title: Text('No resume points'))
+                ? ListTile(title: Text(S.current.noResumePoints))
                 : Column(
                     children: [
                       for (final point in list)
@@ -163,12 +164,12 @@ class DevQueuesPage extends ConsumerWidget {
           IconButton(
             onPressed: () => resumeSet(context, ref, point),
             icon: const Icon(Icons.play_circle_outline),
-            tooltip: 'Resume',
+            tooltip: S.current.resume,
           ),
           IconButton(
             onPressed: () => _delete(ref, point),
             icon: const Icon(Icons.delete_outline),
-            tooltip: 'Delete',
+            tooltip: S.current.delete,
           ),
         ],
       ),

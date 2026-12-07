@@ -7,6 +7,7 @@ import 'package:jplayer/src/domain/providers/listenbrainz_account_provider.dart'
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/labeled_text_field.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class ListenBrainzConnectForm extends ConsumerStatefulWidget {
   const ListenBrainzConnectForm({
@@ -73,8 +74,7 @@ class _ListenBrainzConnectFormState
         children: [
           const ModalFormHeader('Connect ListenBrainz'),
           const SizedBox(height: 8),
-          Text(
-            'Paste the user token from your ListenBrainz settings.',
+          Text(S.current.pasteListenBrainzToken,
             style: TextStyle(
               fontSize: 14,
               color: theme.colorScheme.onPrimary.withValues(alpha: 0.7),
@@ -91,8 +91,8 @@ class _ListenBrainzConnectFormState
           const SizedBox(height: 12),
           LabeledTextField(
             controller: _tokenController,
-            label: 'User token',
-            placeholder: 'User token',
+            label: S.current.userToken,
+            placeholder: S.current.userToken,
             obscureText: true,
             autofocus: true,
             textInputAction: TextInputAction.done,
@@ -124,7 +124,7 @@ class _ListenBrainzConnectFormState
                       ),
                     ),
                     style: ModalFormActions.buttonStyle(context),
-                    child: const Text('Get your token from listenbrainz.org'),
+                    child: Text(S.current.getTokenFromListenBrainz),
                   ),
                 ),
               );

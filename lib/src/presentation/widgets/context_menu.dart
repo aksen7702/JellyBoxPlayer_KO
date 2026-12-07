@@ -30,6 +30,7 @@ import 'package:jplayer/src/presentation/widgets/playlist_picker_sheet.dart';
 import 'package:jplayer/src/presentation/widgets/resume_set_button.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 enum ContextMenuScope { browse, albumPage, playlistPage, nowPlaying, queue }
 
@@ -660,7 +661,7 @@ class ContextMenuButton extends StatelessWidget {
     if (!isDesktop) {
       return HoverIconButton(
         icon: Icon(icon),
-        tooltip: 'More',
+        tooltip: S.current.more,
         style: style,
         hoverColor: hoverColor,
         mutedHover: true,
@@ -672,7 +673,7 @@ class ContextMenuButton extends StatelessWidget {
       actions: actionsBuilder(context),
       builder: (context, controller, _) => HoverIconButton(
         icon: Icon(icon),
-        tooltip: 'More',
+        tooltip: S.current.more,
         style: style,
         hoverColor: hoverColor,
         mutedHover: true,
@@ -770,7 +771,7 @@ class _ContextMenuActions {
   ContextMenuAction addToPlaylist() => ContextMenuAction(
     entry: ContextMenuEntry.addToPlaylist,
     icon: const Icon(CupertinoIcons.text_badge_plus),
-    label: const Text('Add to playlist'),
+    label: Text(S.current.addToPlaylist),
     run: () async {
       if (_guardOffline()) return;
       final playlist = await showPlaylistPicker(
@@ -845,7 +846,7 @@ class _ContextMenuActions {
   ContextMenuAction removeMix() => ContextMenuAction(
     entry: ContextMenuEntry.removeMix,
     icon: const Icon(Icons.delete_outline),
-    label: const Text('Remove mix'),
+    label: Text(S.current.removeMix),
     run: () async {
       ref.read(instantMixesProvider.notifier).remove(item.id);
       _showSnackBar('Removed "${item.name}"');
@@ -855,7 +856,7 @@ class _ContextMenuActions {
   ContextMenuAction editCover() => ContextMenuAction(
     entry: ContextMenuEntry.editCover,
     icon: const Icon(Icons.palette_outlined),
-    label: const Text('Edit cover'),
+    label: Text(S.current.editCover),
     run: () async {
       if (!_mounted) return;
       await showPlaylistCoverEditor(context, item);
@@ -865,7 +866,7 @@ class _ContextMenuActions {
   ContextMenuAction editSmartRules() => ContextMenuAction(
     entry: ContextMenuEntry.editSmartRules,
     icon: const Icon(Icons.tune),
-    label: const Text('Edit rules'),
+    label: Text(S.current.editRules),
     run: () async {
       if (!_mounted) return;
       await smart_actions.editSmartPlaylist(context, ref, item.id);
@@ -875,7 +876,7 @@ class _ContextMenuActions {
   ContextMenuAction saveSmartAsPlaylist() => ContextMenuAction(
     entry: ContextMenuEntry.saveSmartAsPlaylist,
     icon: const Icon(Icons.playlist_add),
-    label: const Text('Save as playlist'),
+    label: Text(S.current.saveAsPlaylist),
     run: () async {
       if (!_mounted) return;
       await smart_actions.saveSmartAsPlaylist(context, ref, item.id);
@@ -885,7 +886,7 @@ class _ContextMenuActions {
   ContextMenuAction deleteSmartPlaylist() => ContextMenuAction(
     entry: ContextMenuEntry.deleteSmartPlaylist,
     icon: const Icon(Icons.delete_outline),
-    label: const Text('Delete smart playlist'),
+    label: Text(S.current.deleteSmartPlaylist),
     run: () async {
       if (!_mounted) return;
       await smart_actions.deleteSmartPlaylist(context, ref, item);
@@ -895,14 +896,14 @@ class _ContextMenuActions {
   ContextMenuAction playNext() => ContextMenuAction(
     entry: ContextMenuEntry.playNext,
     icon: const Icon(Icons.playlist_play),
-    label: const Text('Play next'),
+    label: Text(S.current.playNext),
     run: () => _enqueue(playNext: true),
   );
 
   ContextMenuAction addToQueue() => ContextMenuAction(
     entry: ContextMenuEntry.addToQueue,
     icon: const Icon(Icons.playlist_add),
-    label: const Text('Add to queue'),
+    label: Text(S.current.addToQueue),
     run: () => _enqueue(playNext: false),
   );
 
@@ -1081,7 +1082,7 @@ class _ContextMenuActions {
   ContextMenuAction goToArtist() => ContextMenuAction(
     entry: ContextMenuEntry.goToArtist,
     icon: const Icon(CupertinoIcons.person),
-    label: const Text('Go to artist'),
+    label: Text(S.current.goToArtist),
     run: () async {
       final artistId = item.effectiveArtists.first.id;
       final target = await ref
@@ -1094,7 +1095,7 @@ class _ContextMenuActions {
   ContextMenuAction goToAlbum() => ContextMenuAction(
     entry: ContextMenuEntry.goToAlbum,
     icon: const Icon(Icons.album_outlined),
-    label: const Text('Go to album'),
+    label: Text(S.current.goToAlbum),
     run: () async {
       final target = await ref
           .read(mediaServerClientProvider)
@@ -1110,7 +1111,7 @@ class _ContextMenuActions {
     return ContextMenuAction(
       entry: ContextMenuEntry.metadataLinks,
       icon: const Icon(Icons.link),
-      label: const Text('View on'),
+      label: Text(S.current.viewOn),
       children: [
         for (final link in links)
           ContextMenuAction(

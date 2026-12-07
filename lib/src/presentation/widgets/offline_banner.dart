@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/src/presentation/widgets/server_accounts.dart';
 import 'package:jplayer/src/providers/accounts_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class OfflineBanner extends ConsumerWidget {
   const OfflineBanner({super.key});
@@ -28,8 +29,7 @@ class OfflineBanner extends ConsumerWidget {
                 Icon(Icons.cloud_off_outlined, size: 16, color: foreground),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
-                    'Offline — only downloads are available',
+                  child: Text(S.current.offlineOnlyDownloads,
                     style: TextStyle(
                       fontSize: 13,
                       height: 1.2,
@@ -43,8 +43,7 @@ class OfflineBanner extends ConsumerWidget {
                     child: InkWell(
                       mouseCursor: WidgetStateMouseCursor.clickable,
                       onTap: () => unawaited(showServerSwitcher(context)),
-                      child: Text(
-                        'Switch server',
+                      child: Text(S.current.switchServer,
                         style: TextStyle(
                           fontSize: 13,
                           height: 1.2,
@@ -54,8 +53,7 @@ class OfflineBanner extends ConsumerWidget {
                       ),
                     ),
                   ),
-                Text(
-                  'Retry',
+                Text(S.current.retry,
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.2,

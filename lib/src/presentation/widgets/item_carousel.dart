@@ -13,6 +13,7 @@ import 'package:jplayer/src/presentation/widgets/context_menu.dart';
 import 'package:jplayer/src/presentation/widgets/horizontal_scroll_region.dart';
 import 'package:jplayer/src/presentation/widgets/shimmer.dart';
 import 'package:jplayer/src/presentation/widgets/vinyl_pull_to_refresh.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class ItemCarousel extends StatelessWidget {
   const ItemCarousel({
@@ -188,7 +189,7 @@ class ItemCarousel extends StatelessWidget {
             if (showRetry && onRetry != null)
               TextButton(
                 onPressed: onRetry,
-                child: const Text('Retry'),
+                child: Text(S.current.retry),
               ),
           ],
         ),

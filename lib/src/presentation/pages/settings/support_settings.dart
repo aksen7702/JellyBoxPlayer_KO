@@ -7,6 +7,7 @@ import 'package:jplayer/src/config/constants.dart';
 import 'package:jplayer/src/core/diagnostics/device_log.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class SupportSettings extends StatelessWidget {
   const SupportSettings({super.key});
@@ -49,7 +50,7 @@ class SupportSettings extends StatelessWidget {
     if (files.isEmpty) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('There is no log yet')));
+        ..showSnackBar(SnackBar(content: Text(S.current.noLogYet)));
       return;
     }
     if (!_canShareFiles) {
@@ -90,7 +91,7 @@ class SupportSettings extends StatelessWidget {
           _tile(
             theme: theme,
             icon: Icons.mail_outline,
-            title: 'Email me',
+            title: S.current.emailMe,
             subtitle: _email,
             onTap: () => _open(_emailUri()),
           ),
@@ -107,22 +108,22 @@ class SupportSettings extends StatelessWidget {
           _tile(
             theme: theme,
             icon: Icons.discord,
-            title: 'Join Discord',
+            title: S.current.joinDiscord,
             subtitle: 'Chat with the me (Alex, the developer) and other users',
             onTap: () => _open(_discordUri),
           ),
           _tile(
             theme: theme,
             icon: Icons.bug_report_outlined,
-            title: 'Create a GitHub issue',
-            subtitle: 'Report a bug or request a feature',
+            title: S.current.createGitHubIssue,
+            subtitle: S.current.reportBugOrFeature,
             onTap: () => _open(_issuesUri),
           ),
           if (_showDonate)
             _tile(
               theme: theme,
               icon: Icons.coffee_outlined,
-              title: 'Donate',
+              title: S.current.donate,
               subtitle:
                   'This will help me to buy new devices to develop '
                   'for and test on',

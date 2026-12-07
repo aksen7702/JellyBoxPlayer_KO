@@ -13,6 +13,7 @@ import 'package:jplayer/src/presentation/pages/settings/settings_controls.dart';
 import 'package:jplayer/src/presentation/themes/themes.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:updatify_flutter/updatify_flutter.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class AboutSettings extends ConsumerWidget {
   const AboutSettings({super.key});
@@ -25,9 +26,9 @@ class AboutSettings extends ConsumerWidget {
       spacing: 4,
       children: [
         const SettingsGroupHeader('Privacy'),
-        const SettingCheckbox(
+        SettingCheckbox(
           setting: AppSetting.telemetryOptOut,
-          label: 'Opt out of analytics and crash reports',
+          label: S.current.optOutAnalytics,
         ),
         const SettingNote(
           'Jellybox counts app launches and sends crash reports to '
@@ -39,20 +40,20 @@ class AboutSettings extends ConsumerWidget {
           onPressed: () => _onChangelogPressed(context, device),
           style: settingsButtonStyle(),
           icon: const Icon(Icons.history),
-          label: const Text('Changelog'),
+          label: Text(S.current.changelog),
         ),
         if (kDebugMode) ...[
           TextButton.icon(
             onPressed: () => context.pushNamed(Routes.palette.name),
             style: settingsButtonStyle(),
             icon: const Icon(JPlayer.music),
-            label: const Text('Palette settings'),
+            label: Text(S.current.paletteSettings),
           ),
           TextButton.icon(
             onPressed: () => context.pushNamed(Routes.queueCache.name),
             style: settingsButtonStyle(),
             icon: const Icon(JPlayer.download),
-            label: const Text('Queue cache'),
+            label: Text(S.current.queueCache),
           ),
         ],
         _versionLabel(context),

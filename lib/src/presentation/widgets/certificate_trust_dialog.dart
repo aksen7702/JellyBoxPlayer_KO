@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jplayer/src/core/network/certificate_trust.dart';
 import 'package:jplayer/src/presentation/widgets/adaptive_dialog_action.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class CertificateTrustDialog extends StatelessWidget {
   const CertificateTrustDialog({required this.certificate, super.key});
@@ -13,7 +14,7 @@ class CertificateTrustDialog extends StatelessWidget {
     final localizations = MaterialLocalizations.of(context);
 
     return AlertDialog.adaptive(
-      title: const Text('Untrusted certificate'),
+      title: Text(S.current.untrustedCertificate),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -55,12 +56,12 @@ class CertificateTrustDialog extends StatelessWidget {
         AdaptiveDialogAction(
           onPressed: () => Navigator.of(context).pop(false),
           isDefaultAction: true,
-          child: const Text('Cancel'),
+          child: Text(S.current.cancel),
         ),
         AdaptiveDialogAction(
           onPressed: () => Navigator.of(context).pop(true),
           isDestructiveAction: true,
-          child: const Text('Trust'),
+          child: Text(S.current.trust),
         ),
       ],
     );

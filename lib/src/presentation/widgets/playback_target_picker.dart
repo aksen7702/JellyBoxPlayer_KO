@@ -35,6 +35,7 @@ import 'package:jplayer/src/providers/color_scheme_provider.dart';
 import 'package:jplayer/src/providers/diagnostics_provider.dart';
 import 'package:native_route_picker/native_route_picker.dart';
 import 'package:optional_features/upnp_quirks.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 const _menuWidth = 320.0;
 const _menuMaxHeight = 360.0;
@@ -456,7 +457,7 @@ class _PlaybackTargetMenuState extends ConsumerState<PlaybackTargetMenu> {
 
     await diagnostics.report(upnpDeviceReportMessage, data: payload);
     messenger?.showSnackBar(
-      const SnackBar(content: Text('Device list sent. Thank you!')),
+      SnackBar(content: Text(S.current.deviceListSent)),
     );
   }
 
@@ -491,7 +492,7 @@ class _PlaybackTargetMenuState extends ConsumerState<PlaybackTargetMenu> {
             padding: const EdgeInsets.only(left: 16, top: 8, right: 8),
             child: Row(
               children: [
-                Text('Play on', style: theme.textTheme.titleSmall),
+                Text(S.current.playOn, style: theme.textTheme.titleSmall),
                 const Spacer(),
                 if (scanning)
                   const Padding(
@@ -503,13 +504,13 @@ class _PlaybackTargetMenuState extends ConsumerState<PlaybackTargetMenu> {
                   )
                 else
                   IconButton(
-                    tooltip: 'Scan again',
+                    tooltip: S.current.scanAgain,
                     iconSize: 18,
                     icon: const Icon(Icons.refresh),
                     onPressed: _rescan,
                   ),
                 IconButton(
-                  tooltip: 'Share this device list with the developer',
+                  tooltip: S.current.shareDeviceList,
                   iconSize: 18,
                   icon: const Icon(Icons.upload),
                   onPressed: discovery.scanning || discovery.renderers.isEmpty
@@ -522,7 +523,7 @@ class _PlaybackTargetMenuState extends ConsumerState<PlaybackTargetMenu> {
           if (route == null)
             _TargetTile(
               icon: _thisDeviceIcon,
-              title: 'This device',
+              title: S.current.thisDevice,
               selected: onThisDevice,
               onTap: _selectLocal,
             ),
@@ -533,8 +534,8 @@ class _PlaybackTargetMenuState extends ConsumerState<PlaybackTargetMenu> {
               ))
             _TargetTile(
               icon: Icons.cloud_off_outlined,
-              title: 'Continuity not available',
-              subtitle: 'Tap to connect',
+              title: S.current.continuityNotAvailable,
+              subtitle: S.current.tapToConnect,
               selected: false,
               onTap: _connectCloud,
             ),
@@ -606,7 +607,7 @@ class _PlaybackTargetMenuState extends ConsumerState<PlaybackTargetMenu> {
                 icon: route == null
                     ? Icons.airplay
                     : outputRouteIcon(route.kind),
-                title: 'AirPlay & Bluetooth',
+                title: S.current.airPlayAndBluetooth,
                 subtitle: route?.name,
                 selected: route != null,
                 onTap: () => _showSystemOutputs(row),
@@ -729,8 +730,7 @@ class _PlaybackTargetMenuState extends ConsumerState<PlaybackTargetMenu> {
       if (isActive && together)
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-          child: Text(
-            'Group volume',
+          child: Text(S.current.groupVolume,
             style: Theme.of(context).textTheme.labelSmall,
           ),
         ),
@@ -1188,7 +1188,7 @@ class _ShareDevicesDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AlertDialog.adaptive(
-    title: const Text('Share what JellyBox found?'),
+    title: Text(S.current.shareWhatFound),
     content: Text(
       count == 1
           ? 'Send the details of the DLNA device on your network? It stays '
@@ -1201,12 +1201,12 @@ class _ShareDevicesDialog extends StatelessWidget {
     actions: [
       AdaptiveDialogAction(
         onPressed: () => Navigator.pop(context, false),
-        child: const Text('Not now'),
+        child: Text(S.current.notNow),
       ),
       AdaptiveDialogAction(
         onPressed: () => Navigator.pop(context, true),
         isDefaultAction: true,
-        child: const Text('Share'),
+        child: Text(S.current.share),
       ),
     ],
   );

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jplayer/resources/j_player_icons.dart';
 import 'package:jplayer/src/domain/models/models.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 @visibleForTesting
 class DownloadedAlbumViewKeys {
@@ -127,12 +128,12 @@ class _DownloadedItemViewState extends ConsumerState<DownloadedItemView> {
         actions: [
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('No'),
+            child: Text(S.current.no),
           ),
           AdaptiveDialogAction(
             onPressed: () => Navigator.of(context).pop(true),
             isDestructiveAction: true,
-            child: const Text('Yes'),
+            child: Text(S.current.yes),
           ),
         ],
       ),
@@ -189,7 +190,7 @@ class _DownloadedItemViewState extends ConsumerState<DownloadedItemView> {
             minimumSize: WidgetStatePropertyAll(Size.zero),
             visualDensity: VisualDensity.compact,
           ),
-          tooltip: 'Remove download',
+          tooltip: S.current.removeDownload,
           iconSize: 20,
           icon: const Icon(JPlayer.trash_2),
         ),

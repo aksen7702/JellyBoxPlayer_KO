@@ -13,6 +13,7 @@ import 'package:jplayer/src/presentation/widgets/context_menu.dart';
 import 'package:jplayer/src/presentation/widgets/offline_notice.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class TvGenrePage extends ConsumerStatefulWidget {
   const TvGenrePage({required this.genre, super.key});
@@ -108,7 +109,7 @@ class _TvGenrePageState extends ConsumerState<TvGenrePage> {
                 ),
                 const SizedBox(width: 16),
                 TvButton(
-                  label: 'Play',
+                  label: S.current.play,
                   icon: Icons.play_arrow_rounded,
                   primary: true,
                   autofocus: true,
@@ -122,11 +123,11 @@ class _TvGenrePageState extends ConsumerState<TvGenrePage> {
             child: albums.when(
               data: (page) {
                 if (page.items.isEmpty) {
-                  return const Padding(
+                  return Padding(
                     padding: EdgeInsets.all(TvTokens.pagePaddingH),
                     child: Align(
                       alignment: Alignment.topLeft,
-                      child: Text('No albums', style: TvTokens.caption),
+                      child: Text(S.current.noAlbums, style: TvTokens.caption),
                     ),
                   );
                 }
@@ -149,10 +150,9 @@ class _TvGenrePageState extends ConsumerState<TvGenrePage> {
                             "You're offline. Your library will be back "
                             'once the server is reachable.',
                       )
-                    : const Align(
+                    : Align(
                         alignment: Alignment.topLeft,
-                        child: Text(
-                          'Could not load albums',
+                        child: Text(S.current.couldNotLoadAlbums,
                           style: TvTokens.caption,
                         ),
                       ),

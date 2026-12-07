@@ -7,6 +7,7 @@ import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/server_address_settings.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/server_addresses_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class OfflineNotice extends ConsumerWidget {
   const OfflineNotice({
@@ -41,7 +42,7 @@ class OfflineNotice extends ConsumerWidget {
         TextButton(
           style: buttonStyle,
           onPressed: () => context.goNamed(Routes.downloads.name),
-          child: const Text('Open downloads'),
+          child: Text(S.current.openDownloads),
         ),
       if (isOffline && addresses != null)
         TextButton(

@@ -5,6 +5,7 @@ import 'package:jplayer/src/domain/providers/providers.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
 import 'package:jplayer/src/presentation/widgets/now_playing_queue_view.dart';
 import 'package:jplayer/src/presentation/widgets/sidebar_overlay.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class QueueSidebar extends ConsumerWidget {
   const QueueSidebar({super.key});
@@ -16,14 +17,14 @@ class QueueSidebar extends ConsumerWidget {
 
     return SidebarOverlay(
       isShown: isShown,
-      title: 'Queue',
+      title: S.current.queue,
       actions: [
         HoverIconButton(
           onPressed: hasQueue
               ? () => ref.read(playbackProvider.notifier).clearQueue()
               : null,
           color: Theme.of(context).colorScheme.onPrimary,
-          tooltip: 'Clear queue',
+          tooltip: S.current.clearQueue,
           icon: const Icon(Icons.playlist_remove),
         ),
       ],
@@ -31,7 +32,7 @@ class QueueSidebar extends ConsumerWidget {
           ref.read(queueSidebarVisibleProvider.notifier).state = false,
       child: hasQueue
           ? NowPlayingQueueView(isActive: isShown)
-          : const Center(child: Text('Nothing in queue')),
+          : Center(child: Text(S.current.nothingInQueue)),
     );
   }
 }

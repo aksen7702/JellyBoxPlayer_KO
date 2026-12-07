@@ -7,6 +7,7 @@ import 'package:jplayer/src/domain/providers/fanart_provider.dart';
 import 'package:jplayer/src/presentation/widgets/form_modal.dart';
 import 'package:jplayer/src/presentation/widgets/labeled_text_field.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class FanartKeysForm extends ConsumerStatefulWidget {
   const FanartKeysForm({
@@ -85,8 +86,8 @@ class _FanartKeysFormState extends ConsumerState<FanartKeysForm> {
           const SizedBox(height: 16),
           LabeledTextField(
             controller: _apiKeyController,
-            label: 'Project API key',
-            placeholder: 'Project API key',
+            label: S.current.projectApiKey,
+            placeholder: S.current.projectApiKey,
             autofocus: true,
             obscureText: true,
             textInputAction: TextInputAction.next,
@@ -94,8 +95,8 @@ class _FanartKeysFormState extends ConsumerState<FanartKeysForm> {
           const SizedBox(height: 12),
           LabeledTextField(
             controller: _clientKeyController,
-            label: 'Personal key',
-            placeholder: 'Personal key',
+            label: S.current.personalKey,
+            placeholder: S.current.personalKey,
             obscureText: true,
             textInputAction: TextInputAction.done,
           ),
@@ -119,7 +120,7 @@ class _FanartKeysFormState extends ConsumerState<FanartKeysForm> {
                   ),
                 ),
                 style: ModalFormActions.buttonStyle(context),
-                child: const Text('Get keys on fanart.tv'),
+                child: Text(S.current.getKeysOnFanart),
               ),
             ),
           ),

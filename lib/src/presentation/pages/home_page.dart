@@ -10,11 +10,15 @@ import 'package:jplayer/src/domain/models/models.dart';
 import 'package:jplayer/src/domain/providers/playlist_covers_provider.dart';
 import 'package:jplayer/src/domain/providers/providers.dart';
 import 'package:jplayer/src/domain/providers/smart_playlists_provider.dart';
+import 'package:jplayer/src/presentation/pages/youtube_playlists_page.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
 import 'package:jplayer/src/presentation/widgets/widgets.dart';
+import 'package:jplayer/src/providers/auth_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
 import 'package:jplayer/src/providers/dev_tools_provider.dart';
+import 'package:jplayer/src/providers/guest_mode_provider.dart';
 import 'package:jplayer/src/providers/image_service_provider.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -167,7 +171,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         ),
         icon: const Icon(Icons.delete_outline),
         iconSize: 20,
-        tooltip: 'Forget mixes, restart to re-sync (debug)',
+        tooltip: S.current.forgetMixesDebug,
         color: Theme.of(context).colorScheme.onPrimary,
       ),
       IconButton(
@@ -175,7 +179,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             unawaited(ref.read(todaysPlaylistsProvider.notifier).regenerate()),
         icon: const Icon(Icons.refresh),
         iconSize: 20,
-        tooltip: 'Rebuild mixes (debug)',
+        tooltip: S.current.rebuildMixesDebug,
         color: Theme.of(context).colorScheme.onPrimary,
       ),
     ],
@@ -292,6 +296,15 @@ class _HomePageState extends ConsumerState<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final isGuestOnly =
+        ref.watch(guestModeProvider) &&
+        !(ref.watch(authProvider).valueOrNull ?? false);
+    if (isGuestOnly) {
+      return const Scaffold(
+        body: YouTubePlaylistsView(showGuestHeader: true),
+      );
+    }
+
     final isOffline = ref.watch(isOfflineProvider);
     final resumePoints = ref.watch(jumpBackInProvider);
     final serverPlaylists = ref.watch(homePlaylistsProvider);
@@ -322,6 +335,17 @@ class _HomePageState extends ConsumerState<HomePage> {
                     showName: true,
                   ),
                   const Spacer(),
+                  IconButton(
+                    tooltip: S.current.youTubeAudioPlaylists,
+                    icon: Icon(
+                      Icons.play_circle_outline,
+                      size: _device.isDesktop ? 24 : 28,
+                    ),
+                    onPressed: () => context.pushNamed(
+                      branchAwareName(context, Routes.youtube),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
                   if (ref.watch(
                     settingProvider(AppSetting.offlineModeToggle),
                   )) ...[
@@ -360,7 +384,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         else ...[
           SliverToBoxAdapter(
             child: ItemCarousel(
-              title: 'Recently added',
+              title: S.current.recentlyAdded,
               items: ref.watch(recentlyAddedAlbumsProvider),
               device: _device,
               horizontalPadding: _horizontalPadding,
@@ -374,7 +398,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           if (!ref.watch(settingProvider(AppSetting.recentReleasesHidden)))
             SliverToBoxAdapter(
               child: ReleaseCardStrip(
-                title: 'Recent releases',
+                title: S.current.recentReleases,
                 items: ref.watch(recentReleasesProvider),
                 device: _device,
                 horizontalPadding: _horizontalPadding,
@@ -389,7 +413,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           ))
             SliverToBoxAdapter(
               child: ItemCarousel(
-                title: 'Made for you',
+                title: S.current.madeForYou,
                 items: ref.watch(todaysPlaylistItemsProvider),
                 device: _device,
                 horizontalPadding: _horizontalPadding,
@@ -406,7 +430,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           if (resumePoints.isNotEmpty)
             SliverToBoxAdapter(
               child: ItemCarousel(
-                title: 'Jump back in',
+                title: S.current.jumpBackIn,
                 items: AsyncValue.data([
                   for (final point in resumePoints) point.item,
                 ]),
@@ -421,7 +445,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           if (!ref.watch(settingProvider(AppSetting.recentlyPlayedHidden)))
             SliverToBoxAdapter(
               child: ItemCarousel(
-                title: 'Recently played',
+                title: S.current.recentlyPlayed,
                 items: ref.watch(recentlyPlayedItemsProvider),
                 device: _device,
                 horizontalPadding: _horizontalPadding,
@@ -437,7 +461,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           if (!ref.watch(settingProvider(AppSetting.favouritesHidden)))
             SliverToBoxAdapter(
               child: ItemCarousel(
-                title: 'Favourites',
+                title: S.current.favourites,
                 items: ref.watch(homeFavouritesProvider),
                 device: _device,
                 horizontalPadding: _horizontalPadding,
@@ -451,7 +475,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             ),
           SliverToBoxAdapter(
             child: ItemCarousel(
-              title: 'Playlists',
+              title: S.current.playlists,
               items: playlists,
               onTitleTap: _onPlaylistsTap,
               device: _device,
@@ -468,7 +492,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           ),
           SliverToBoxAdapter(
             child: ItemCarousel(
-              title: 'Frequently played',
+              title: S.current.frequentlyPlayed,
               items: ref.watch(frequentlyPlayedAlbumsProvider),
               device: _device,
               horizontalPadding: _horizontalPadding,

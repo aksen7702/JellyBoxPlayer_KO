@@ -15,6 +15,7 @@ import 'package:jplayer/src/presentation/widgets/context_menu.dart';
 import 'package:jplayer/src/presentation/widgets/custom_navigation_rail.dart';
 import 'package:jplayer/src/presentation/widgets/frosted_panel.dart';
 import 'package:jplayer/src/presentation/widgets/pinned_item_actions.dart';
+import 'package:jplayer/generated/l10n.dart';
 
 const _openDelay = Duration(milliseconds: 120);
 const _closeDelay = Duration(milliseconds: 250);
@@ -212,7 +213,7 @@ class _PinnedItemsRailBoxState extends ConsumerState<PinnedItemsRailBox>
                 pins: pins.take(_stackedCovers).toList(),
                 total: count,
               ),
-              label: const Text('Pins'),
+              label: Text(S.current.pins),
               foregroundColor: theme.colorScheme.onPrimary,
               fontSize: 16,
               height: _buttonHeight,
@@ -647,13 +648,13 @@ class _PinnedCardState extends ConsumerState<_PinnedCard> {
         ContextMenuAction(
           entry: ContextMenuEntry.play,
           icon: const Icon(Icons.play_arrow),
-          label: const Text('Play'),
+          label: Text(S.current.play),
           run: _play,
         ),
         ContextMenuAction(
           entry: ContextMenuEntry.pin,
           icon: const Icon(Icons.push_pin_outlined),
-          label: const Text('Unpin from sidebar'),
+          label: Text(S.current.unpinFromSidebar),
           run: () => pins.unpin(_pin.itemId),
         ),
       ],

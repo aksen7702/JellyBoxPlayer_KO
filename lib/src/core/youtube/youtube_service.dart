@@ -38,7 +38,7 @@ class YouTubeService {
   final Map<String, _CachedStream> _streamCache = {};
 
   static const _streamCacheTtl = Duration(minutes: 25);
-  static const _maxPlaylistPages = 5; // Up to ~500 tracks per playlist
+  static const _maxPlaylistPages = 50; // Up to ~5000 tracks per playlist
 
   static String? extractPlaylistId(String input) {
     final trimmed = input.trim();
@@ -488,33 +488,70 @@ class YouTubeService {
     }
 
     StreamManifest? manifest;
-    for (final client in [
+    Object? lastError;
+
+    // Prefer PO-tokenless / non-JS-challenge clients first for fast, 403-free audio playback.
+    final fastClients = [
+      YoutubeApiClient.androidSdkless,
       YoutubeApiClient.androidVr,
-      YoutubeApiClient.tv,
-      YoutubeApiClient.android,
-      YoutubeApiClient.mweb,
       YoutubeApiClient.ios,
-    ]) {
+      YoutubeApiClient.androidMusic,
+      YoutubeApiClient.mediaConnect,
+      YoutubeApiClient.android,
+    ];
+
+    for (final client in fastClients) {
       try {
         final candidate = await _yt.videos.streamsClient.getManifest(
           videoId,
           ytClients: [client],
+          requireWatchPage: false,
         );
-        if (candidate.audioOnly.isNotEmpty) {
+        if (candidate.audioOnly.isNotEmpty || candidate.muxed.isNotEmpty) {
           manifest = candidate;
           break;
         }
-      } on Object {
-        // Try next client
+      } on Object catch (error) {
+        lastError = error;
       }
     }
-    manifest ??= await _yt.videos.streamsClient.getManifest(videoId);
 
-    final audioOnly = manifest.audioOnly;
-    if (audioOnly.isEmpty) {
-      throw StateError('No audio-only stream available for $videoId');
+    if (manifest == null) {
+      for (final client in [
+        YoutubeApiClient.androidSdkless,
+        YoutubeApiClient.tv,
+      ]) {
+        try {
+          final candidate = await _yt.videos.streamsClient.getManifest(
+            videoId,
+            ytClients: [client],
+          );
+          if (candidate.audioOnly.isNotEmpty || candidate.muxed.isNotEmpty) {
+            manifest = candidate;
+            break;
+          }
+        } on Object catch (error) {
+          lastError = error;
+        }
+      }
     }
-    final best = audioOnly.withHighestBitrate();
+
+    if (manifest == null) {
+      throw StateError(
+        'No playable stream available for $videoId'
+        '${lastError != null ? ': $lastError' : ''}',
+      );
+    }
+
+    final StreamInfo best;
+    if (manifest.audioOnly.isNotEmpty) {
+      best = manifest.audioOnly.withHighestBitrate();
+    } else if (manifest.muxed.isNotEmpty) {
+      best = manifest.muxed.withHighestBitrate();
+    } else {
+      throw StateError('No audio-only or muxed stream available for $videoId');
+    }
+
     final container = best.container.name.toLowerCase();
     final mimeType = best.codec.mimeType;
 

@@ -109,8 +109,8 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
       final first = startSong ?? allTracks.first;
       final startIdx = allTracks.indexWhere((t) => t.id == first.id);
       final window = startIdx <= 0
-          ? allTracks.take(25).toList()
-          : allTracks.skip(startIdx).take(25).toList();
+          ? allTracks.take(10).toList()
+          : allTracks.skip(startIdx).take(10).toList();
 
       await ref
           .read(playbackProvider.notifier)

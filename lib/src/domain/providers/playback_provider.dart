@@ -942,19 +942,44 @@ class PlaybackNotifier extends StateNotifier<PlaybackState> {
 
     final cachedPaths = await _cachedPaths(songs, on: on);
     final downloadedPaths = await _downloadedPaths(songs, on: on);
-    final resolved = await Future.wait(
-      songs.map(
-        (song) => _resolveTrack(
-          song,
-          album,
-          sessionIds[song.id]!,
-          cachedPath: cachedPaths[song.id],
-          downloadedPaths: downloadedPaths,
-          keepStreamOffline: keepStreamsOffline,
-          on: on,
+    final hasYouTube = songs.any((s) => s.isYouTubeTrack);
+    final resolved = <({LibraryItem song, TargetTrack track})?>[];
+    if (hasYouTube && songs.length > 3) {
+      for (var i = 0; i < songs.length; i += 3) {
+        final chunk = songs.skip(i).take(3);
+        resolved.addAll(
+          await Future.wait(
+            chunk.map(
+              (song) => _resolveTrack(
+                song,
+                album,
+                sessionIds[song.id]!,
+                cachedPath: cachedPaths[song.id],
+                downloadedPaths: downloadedPaths,
+                keepStreamOffline: keepStreamsOffline,
+                on: on,
+              ),
+            ),
+          ),
+        );
+      }
+    } else {
+      resolved.addAll(
+        await Future.wait(
+          songs.map(
+            (song) => _resolveTrack(
+              song,
+              album,
+              sessionIds[song.id]!,
+              cachedPath: cachedPaths[song.id],
+              downloadedPaths: downloadedPaths,
+              keepStreamOffline: keepStreamsOffline,
+              on: on,
+            ),
+          ),
         ),
-      ),
-    );
+      );
+    }
 
     final playableSongs = <LibraryItem>[];
     final tracks = <TargetTrack>[];

@@ -49,7 +49,7 @@ dependencies:
   media_kit_native_event_loop: any
   video_player_media_kit: any # video_player backend on Windows/Linux (animated covers)
   cached_network_image: ^3.4.1
-  flutter_cache_manager: ^3.4.1
+  flutter_cache_manager: ^3.5.0
   # Vendored, trimmed fork of flutter_chrome_cast 1.4.8 with Android and iOS
   # fixes. See packages/flutter_chrome_cast/CHANGELOG.md.
   flutter_chrome_cast:

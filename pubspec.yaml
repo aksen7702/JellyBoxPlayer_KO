@@ -13,7 +13,7 @@ dependencies:
     sdk: flutter
 
   collection: any
-  animations: ^2.0.11
+  animations: ^3.0.0
   window_manager: ^0.5.2
   screen_retriever: ^0.2.0
   cupertino_icons: ^1.0.8

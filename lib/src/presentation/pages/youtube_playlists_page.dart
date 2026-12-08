@@ -96,12 +96,16 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
     bool shuffle = false,
   }) async {
     if (playlist.tracks.isEmpty) return;
-    final tracks = List<LibraryItem>.from(playlist.tracks);
-    if (shuffle) tracks.shuffle();
-    final first = startSong ?? tracks.first;
+    final allTracks = List<LibraryItem>.from(playlist.tracks);
+    if (shuffle) allTracks.shuffle();
+    final first = startSong ?? allTracks.first;
+    final startIdx = allTracks.indexWhere((t) => t.id == first.id);
+    final window = startIdx <= 0
+        ? allTracks.take(25).toList()
+        : allTracks.skip(startIdx).take(25).toList();
     await ref
         .read(playbackProvider.notifier)
-        .play(first, tracks, playlist.toPlaylistLibraryItem());
+        .play(first, window, playlist.toPlaylistLibraryItem());
   }
 
   Future<void> _refresh(YouTubePlaylist playlist) async {
@@ -351,7 +355,7 @@ class _PlaylistCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            subtitle: Text('${playlist.author} • ${playlist.tracks.length} tracks'),
+            subtitle: Text('${playlist.author} • ${playlist.tracks.length} ${S.current.songs}'),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

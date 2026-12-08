@@ -449,12 +449,13 @@ class CarContent {
           .where((p) => p.id == plId)
           .firstOrNull;
       if (playlist == null || playlist.tracks.isEmpty) return;
+      final tracks = playlist.tracks.take(25).toList();
       await _ref.read(playbackProvider.notifier).playingHere(() async {
         await _ref
             .read(playbackProvider.notifier)
             .play(
-              playlist.tracks.first,
-              playlist.tracks,
+              tracks.first,
+              tracks,
               playlist.toPlaylistLibraryItem(),
             );
       });

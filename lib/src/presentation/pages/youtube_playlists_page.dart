@@ -44,6 +44,7 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
 
   final _urlController = TextEditingController();
   bool _loading = false;
+  String? _busyKey;
   String? _error;
   String? _expandedPlaylistId;
 
@@ -56,7 +57,7 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
   Future<void> _addPlaylist([String? overrideUrl]) async {
     final url = (overrideUrl ?? _urlController.text).trim();
     if (url.isEmpty) {
-      setState(() => _error = 'Please enter a YouTube URL');
+      setState(() => _error = S.current.pleaseEnterYouTubeUrl);
       return;
     }
 
@@ -78,7 +79,7 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Added "${playlist.title}" (${playlist.tracks.length} tracks)',
+            '${playlist.title} (${playlist.tracks.length} ${S.current.songs})',
           ),
         ),
       );
@@ -86,7 +87,7 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Failed to load YouTube playlist: $error';
+        _error = '$error';
       });
     }
   }
@@ -97,16 +98,54 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
     bool shuffle = false,
   }) async {
     if (playlist.tracks.isEmpty) return;
-    final allTracks = List<LibraryItem>.from(playlist.tracks);
-    if (shuffle) allTracks.shuffle();
-    final first = startSong ?? allTracks.first;
-    final startIdx = allTracks.indexWhere((t) => t.id == first.id);
-    final window = startIdx <= 0
-        ? allTracks.take(25).toList()
-        : allTracks.skip(startIdx).take(25).toList();
-    await ref
-        .read(playbackProvider.notifier)
-        .play(first, window, playlist.toPlaylistLibraryItem());
+    final busyKey = startSong != null
+        ? 'yt_track_${startSong.id}'
+        : (shuffle ? 'yt_shuffle_${playlist.id}' : 'yt_play_${playlist.id}');
+    setState(() => _busyKey = busyKey);
+
+    try {
+      final allTracks = List<LibraryItem>.from(playlist.tracks);
+      if (shuffle) allTracks.shuffle();
+      final first = startSong ?? allTracks.first;
+      final startIdx = allTracks.indexWhere((t) => t.id == first.id);
+      final window = startIdx <= 0
+          ? allTracks.take(25).toList()
+          : allTracks.skip(startIdx).take(25).toList();
+
+      await ref
+          .read(playbackProvider.notifier)
+          .play(first, window, playlist.toPlaylistLibraryItem());
+
+      if (!mounted) return;
+      final pbState = ref.read(playbackProvider);
+      if (pbState.status == PlaybackStatus.error) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(S.current.somethingWentWrong),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
+      } else {
+        final label = shuffle
+            ? '🔀 ${S.current.shufflePlay}: ${playlist.title}'
+            : '▶ ${S.current.play}: ${first.name}';
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(content: Text(label), duration: const Duration(seconds: 2)),
+          );
+      }
+    } on Object catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('${S.current.somethingWentWrong} ($error)'),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _busyKey = null);
+    }
   }
 
   Future<void> _refresh(YouTubePlaylist playlist) async {
@@ -118,7 +157,7 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
     } on Object catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Refresh failed: $error')),
+        SnackBar(content: Text('$error')),
       );
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -130,6 +169,12 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
     final theme = Theme.of(context);
     final playlists = ref.watch(youtubePlaylistsProvider);
     final isGuest = ref.watch(guestModeProvider);
+    final playback = ref.watch(playbackProvider);
+    final currentSongId = playback.currentMediaIndex != null &&
+            playback.currentMediaIndex! < playback.songs.length
+        ? playback.songs[playback.currentMediaIndex!].id
+        : null;
+    final currentAlbumId = playback.album?.id;
 
     return SafeArea(
       child: ListView(
@@ -280,6 +325,9 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
               _PlaylistCard(
                 playlist: playlist,
                 expanded: _expandedPlaylistId == playlist.id,
+                busyKey: _busyKey,
+                currentSongId: currentSongId,
+                isActivePlaylist: currentAlbumId == 'yt_pl:${playlist.id}',
                 onToggleExpand: () {
                   setState(() {
                     _expandedPlaylistId = _expandedPlaylistId == playlist.id
@@ -302,6 +350,8 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
           const SizedBox(height: 16),
           _LocalMusicSection(
             tracks: ref.watch(localMusicProvider),
+            busyKey: _busyKey,
+            currentSongId: currentSongId,
             onPickFiles: () => unawaited(
               ref.read(localMusicProvider.notifier).pickAndAddFiles(),
             ),
@@ -329,12 +379,29 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
     bool shuffle = false,
   }) async {
     if (source.isEmpty) return;
-    final tracks = List<LibraryItem>.from(source);
-    if (shuffle) tracks.shuffle();
-    final first = startSong ?? tracks.first;
-    await ref
-        .read(playbackProvider.notifier)
-        .play(first, tracks, LocalMusicNotifier.localPlaylistItem());
+    final busyKey = startSong != null
+        ? 'local_track_${startSong.id}'
+        : (shuffle ? 'local_shuffle' : 'local_all');
+    setState(() => _busyKey = busyKey);
+    try {
+      final tracks = List<LibraryItem>.from(source);
+      if (shuffle) tracks.shuffle();
+      final first = startSong ?? tracks.first;
+      await ref
+          .read(playbackProvider.notifier)
+          .play(first, tracks, LocalMusicNotifier.localPlaylistItem());
+      if (!mounted) return;
+      final label = shuffle
+          ? '🔀 ${S.current.shufflePlay}: ${S.current.localMusic}'
+          : '▶ ${S.current.play}: ${first.name}';
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(label), duration: const Duration(seconds: 2)),
+        );
+    } finally {
+      if (mounted) setState(() => _busyKey = null);
+    }
   }
 }
 
@@ -342,6 +409,9 @@ class _PlaylistCard extends StatelessWidget {
   const _PlaylistCard({
     required this.playlist,
     required this.expanded,
+    required this.busyKey,
+    required this.currentSongId,
+    required this.isActivePlaylist,
     required this.onToggleExpand,
     required this.onPlayAll,
     required this.onShuffle,
@@ -352,6 +422,9 @@ class _PlaylistCard extends StatelessWidget {
 
   final YouTubePlaylist playlist;
   final bool expanded;
+  final String? busyKey;
+  final String? currentSongId;
+  final bool isActivePlaylist;
   final VoidCallback onToggleExpand;
   final VoidCallback onPlayAll;
   final VoidCallback onShuffle;
@@ -362,8 +435,17 @@ class _PlaylistCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final playBusy = busyKey == 'yt_play_${playlist.id}';
+    final shuffleBusy = busyKey == 'yt_shuffle_${playlist.id}';
+
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
+      shape: isActivePlaylist
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: theme.colorScheme.primary, width: 1.5),
+            )
+          : null,
       child: Column(
         children: [
           ListTile(
@@ -388,20 +470,45 @@ class _PlaylistCard extends StatelessWidget {
               playlist.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
+              style: isActivePlaylist
+                  ? TextStyle(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.w700,
+                    )
+                  : null,
             ),
-            subtitle: Text('${playlist.author} • ${playlist.tracks.length} ${S.current.songs}'),
+            subtitle: Text(
+              '${playlist.author} • ${playlist.tracks.length} ${S.current.songs}',
+            ),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
                   tooltip: S.current.playAll,
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  onPressed: onPlayAll,
+                  icon: playBusy
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Icon(
+                          Icons.play_arrow_rounded,
+                          color: isActivePlaylist
+                              ? theme.colorScheme.primary
+                              : null,
+                        ),
+                  onPressed: busyKey != null ? null : onPlayAll,
                 ),
                 IconButton(
                   tooltip: S.current.shuffle,
-                  icon: const Icon(Icons.shuffle_rounded),
-                  onPressed: onShuffle,
+                  icon: shuffleBusy
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.shuffle_rounded),
+                  onPressed: busyKey != null ? null : onShuffle,
                 ),
                 PopupMenuButton<String>(
                   onSelected: (value) {
@@ -409,8 +516,14 @@ class _PlaylistCard extends StatelessWidget {
                     if (value == 'delete') onDelete();
                   },
                   itemBuilder: (_) => [
-                    PopupMenuItem(value: 'refresh', child: Text(S.current.refresh)),
-                    PopupMenuItem(value: 'delete', child: Text(S.current.delete)),
+                    PopupMenuItem(
+                      value: 'refresh',
+                      child: Text(S.current.refresh),
+                    ),
+                    PopupMenuItem(
+                      value: 'delete',
+                      child: Text(S.current.delete),
+                    ),
                   ],
                 ),
               ],
@@ -421,14 +534,36 @@ class _PlaylistCard extends StatelessWidget {
             for (final track in playlist.tracks)
               ListTile(
                 dense: true,
-                leading: Text(
-                  '${track.indexNumber}',
-                  style: theme.textTheme.bodySmall,
+                selected: currentSongId == track.id,
+                selectedTileColor: theme.colorScheme.primary.withValues(
+                  alpha: 0.14,
                 ),
+                leading: busyKey == 'yt_track_${track.id}'
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : currentSongId == track.id
+                    ? Icon(
+                        Icons.graphic_eq_rounded,
+                        size: 20,
+                        color: theme.colorScheme.primary,
+                      )
+                    : Text(
+                        '${track.indexNumber}',
+                        style: theme.textTheme.bodySmall,
+                      ),
                 title: Text(
                   track.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
+                  style: currentSongId == track.id
+                      ? TextStyle(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w600,
+                        )
+                      : null,
                 ),
                 subtitle: Text(
                   track.artistLabel,
@@ -436,7 +571,7 @@ class _PlaylistCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 trailing: Text(_formatDuration(track.duration)),
-                onTap: () => onTrackTap(track),
+                onTap: busyKey != null ? null : () => onTrackTap(track),
               ),
           ],
         ],
@@ -455,6 +590,8 @@ class _PlaylistCard extends StatelessWidget {
 class _LocalMusicSection extends StatelessWidget {
   const _LocalMusicSection({
     required this.tracks,
+    required this.busyKey,
+    required this.currentSongId,
     required this.onPickFiles,
     required this.onPickFolder,
     required this.onPlayAll,
@@ -465,6 +602,8 @@ class _LocalMusicSection extends StatelessWidget {
   });
 
   final List<LibraryItem> tracks;
+  final String? busyKey;
+  final String? currentSongId;
   final VoidCallback onPickFiles;
   final VoidCallback onPickFolder;
   final ValueChanged<List<LibraryItem>> onPlayAll;
@@ -497,13 +636,25 @@ class _LocalMusicSection extends StatelessWidget {
                 if (tracks.isNotEmpty) ...[
                   IconButton(
                     tooltip: S.current.playAll,
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    onPressed: () => onPlayAll(tracks),
+                    icon: busyKey == 'local_all'
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.play_arrow_rounded),
+                    onPressed: busyKey != null ? null : () => onPlayAll(tracks),
                   ),
                   IconButton(
                     tooltip: S.current.shuffle,
-                    icon: const Icon(Icons.shuffle_rounded),
-                    onPressed: () => onShuffle(tracks),
+                    icon: busyKey == 'local_shuffle'
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.shuffle_rounded),
+                    onPressed: busyKey != null ? null : () => onShuffle(tracks),
                   ),
                   IconButton(
                     tooltip: S.current.clearAll,
@@ -558,11 +709,27 @@ class _LocalMusicSection extends StatelessWidget {
               for (var i = 0; i < tracks.length; i++)
                 ListTile(
                   dense: true,
-                  leading: Text('${i + 1}', style: theme.textTheme.bodySmall),
+                  selected: currentSongId == tracks[i].id,
+                  selectedTileColor: theme.colorScheme.primary.withValues(
+                    alpha: 0.14,
+                  ),
+                  leading: currentSongId == tracks[i].id
+                      ? Icon(
+                          Icons.graphic_eq_rounded,
+                          size: 20,
+                          color: theme.colorScheme.primary,
+                        )
+                      : Text('${i + 1}', style: theme.textTheme.bodySmall),
                   title: Text(
                     tracks[i].name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                    style: currentSongId == tracks[i].id
+                        ? TextStyle(
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.w600,
+                          )
+                        : null,
                   ),
                   subtitle: Text(
                     tracks[i].albumName ?? '',
@@ -574,7 +741,9 @@ class _LocalMusicSection extends StatelessWidget {
                     icon: const Icon(Icons.close, size: 18),
                     onPressed: () => onRemoveTrack(tracks[i].id),
                   ),
-                  onTap: () => onTrackTap(tracks, tracks[i]),
+                  onTap: busyKey != null
+                      ? null
+                      : () => onTrackTap(tracks, tracks[i]),
                 ),
             ],
           ],

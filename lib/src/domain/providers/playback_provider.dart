@@ -1048,6 +1048,7 @@ class PlaybackNotifier extends StateNotifier<PlaybackState> {
 
     if (localPath == null && _ref.read(manualOfflineProvider)) return null;
     if (localPath == null &&
+        !song.isYouTubeTrack &&
         !keepStreamOffline &&
         _ref.read(isOfflineProvider)) {
       return null;

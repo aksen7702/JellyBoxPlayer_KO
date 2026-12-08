@@ -487,19 +487,28 @@ class YouTubeService {
       return cached.source;
     }
 
-    StreamManifest manifest;
-    try {
-      manifest = await _yt.videos.streamsClient.getManifest(
-        videoId,
-        ytClients: [
-          YoutubeApiClient.ios,
-          YoutubeApiClient.androidVr,
-          YoutubeApiClient.tv,
-        ],
-      );
-    } on Object {
-      manifest = await _yt.videos.streamsClient.getManifest(videoId);
+    StreamManifest? manifest;
+    for (final client in [
+      YoutubeApiClient.androidVr,
+      YoutubeApiClient.tv,
+      YoutubeApiClient.android,
+      YoutubeApiClient.mweb,
+      YoutubeApiClient.ios,
+    ]) {
+      try {
+        final candidate = await _yt.videos.streamsClient.getManifest(
+          videoId,
+          ytClients: [client],
+        );
+        if (candidate.audioOnly.isNotEmpty) {
+          manifest = candidate;
+          break;
+        }
+      } on Object {
+        // Try next client
+      }
     }
+    manifest ??= await _yt.videos.streamsClient.getManifest(videoId);
 
     final audioOnly = manifest.audioOnly;
     if (audioOnly.isEmpty) {

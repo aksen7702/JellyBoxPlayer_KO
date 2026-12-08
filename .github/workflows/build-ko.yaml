@@ -1,0 +1,98 @@
+name: Build KO (Android APK & Windows EXE)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+
+      - name: Build Android APK
+        run: |
+          flutter pub get
+          flutter build apk --release --dart-define=JELLYBOX_SIDELOAD=true
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: JellyBoxPlayer_KO-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: ${{ runner.os }}-cargo-${{ hashFiles('pubspec.lock') }}
+          restore-keys: ${{ runner.os }}-cargo-
+
+      - name: Build Windows EXE
+        run: |
+          flutter pub get
+          flutter build windows --release --dart-define=JELLYBOX_SIDELOAD=true
+
+      - name: Package Windows portable ZIP
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = 'build\windows\x64\runner\Release'
+          if (-not (Test-Path "$release\jellybox.exe")) {
+            Get-ChildItem $release
+            throw "jellybox.exe not found in $release"
+          }
+          $staging = Join-Path $env:RUNNER_TEMP 'jellybox-ko-win-x64'
+          if (Test-Path $staging) { Remove-Item -LiteralPath $staging -Recurse -Force }
+          Copy-Item $release $staging -Recurse
+          Get-ChildItem $staging -Include '*.lib','*.exp' -Recurse | Remove-Item -Force
+          Add-Type -AssemblyName System.IO.Compression
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = Join-Path $PWD 'JellyBoxPlayer_KO-windows-x64.zip'
+          if (Test-Path $zip) { Remove-Item -LiteralPath $zip -Force }
+          $root = (Resolve-Path $staging).Path.TrimEnd('\') + '\'
+          $archive = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
+          try {
+            foreach ($file in Get-ChildItem -LiteralPath $staging -Recurse -File) {
+              $name = $file.FullName.Substring($root.Length).Replace('\', '/')
+              [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                $archive, $file.FullName, $name,
+                [System.IO.Compression.CompressionLevel]::Optimal)
+            }
+          } finally {
+            $archive.Dispose()
+          }
+
+      - name: Upload Windows EXE ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: JellyBoxPlayer_KO-windows-x64
+          path: JellyBoxPlayer_KO-windows-x64.zip
+          if-no-files-found: error

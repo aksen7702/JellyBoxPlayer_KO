@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:jplayer/resources/resources.dart';
 import 'package:jplayer/src/core/youtube/youtube_playlist.dart';
 import 'package:jplayer/src/domain/models/models.dart';
+import 'package:jplayer/src/domain/providers/local_music_provider.dart';
 import 'package:jplayer/src/domain/providers/playback_provider.dart';
 import 'package:jplayer/src/domain/providers/youtube_provider.dart';
 import 'package:jplayer/src/presentation/themes/themes.dart';
@@ -298,9 +299,42 @@ class _YouTubePlaylistsViewState extends ConsumerState<YouTubePlaylistsView> {
                 onTrackTap: (track) =>
                     unawaited(_playPlaylist(playlist, startSong: track)),
               ),
+          const SizedBox(height: 16),
+          _LocalMusicSection(
+            tracks: ref.watch(localMusicProvider),
+            onPickFiles: () => unawaited(
+              ref.read(localMusicProvider.notifier).pickAndAddFiles(),
+            ),
+            onPickFolder: () => unawaited(
+              ref.read(localMusicProvider.notifier).pickAndAddFolder(),
+            ),
+            onPlayAll: (tracks) => unawaited(_playLocalTracks(tracks)),
+            onShuffle: (tracks) =>
+                unawaited(_playLocalTracks(tracks, shuffle: true)),
+            onTrackTap: (tracks, track) =>
+                unawaited(_playLocalTracks(tracks, startSong: track)),
+            onRemoveTrack: (id) =>
+                unawaited(ref.read(localMusicProvider.notifier).removeTrack(id)),
+            onClearAll: () =>
+                unawaited(ref.read(localMusicProvider.notifier).clearAll()),
+          ),
         ],
       ),
     );
+  }
+
+  Future<void> _playLocalTracks(
+    List<LibraryItem> source, {
+    LibraryItem? startSong,
+    bool shuffle = false,
+  }) async {
+    if (source.isEmpty) return;
+    final tracks = List<LibraryItem>.from(source);
+    if (shuffle) tracks.shuffle();
+    final first = startSong ?? tracks.first;
+    await ref
+        .read(playbackProvider.notifier)
+        .play(first, tracks, LocalMusicNotifier.localPlaylistItem());
   }
 }
 
@@ -415,5 +449,137 @@ class _PlaylistCard extends StatelessWidget {
     final minutes = d.inMinutes;
     final seconds = (d.inSeconds % 60).toString().padLeft(2, '0');
     return '$minutes:$seconds';
+  }
+}
+
+class _LocalMusicSection extends StatelessWidget {
+  const _LocalMusicSection({
+    required this.tracks,
+    required this.onPickFiles,
+    required this.onPickFolder,
+    required this.onPlayAll,
+    required this.onShuffle,
+    required this.onTrackTap,
+    required this.onRemoveTrack,
+    required this.onClearAll,
+  });
+
+  final List<LibraryItem> tracks;
+  final VoidCallback onPickFiles;
+  final VoidCallback onPickFolder;
+  final ValueChanged<List<LibraryItem>> onPlayAll;
+  final ValueChanged<List<LibraryItem>> onShuffle;
+  final void Function(List<LibraryItem> tracks, LibraryItem track) onTrackTap;
+  final ValueChanged<String> onRemoveTrack;
+  final VoidCallback onClearAll;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.library_music_outlined),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    '${S.current.localMusic} (${tracks.length})',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                if (tracks.isNotEmpty) ...[
+                  IconButton(
+                    tooltip: S.current.playAll,
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    onPressed: () => onPlayAll(tracks),
+                  ),
+                  IconButton(
+                    tooltip: S.current.shuffle,
+                    icon: const Icon(Icons.shuffle_rounded),
+                    onPressed: () => onShuffle(tracks),
+                  ),
+                  IconButton(
+                    tooltip: S.current.clearAll,
+                    icon: const Icon(Icons.delete_sweep_outlined),
+                    onPressed: onClearAll,
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                FilledButton.icon(
+                  onPressed: onPickFiles,
+                  icon: const Icon(Icons.audio_file_outlined, size: 18),
+                  label: Text(S.current.addLocalFiles),
+                ),
+                OutlinedButton.icon(
+                  onPressed: onPickFolder,
+                  icon: const Icon(Icons.create_new_folder_outlined, size: 18),
+                  label: Text(S.current.addLocalFolder),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (tracks.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      S.current.noLocalFilesYet,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      S.current.localMusicHint,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurface.withValues(
+                          alpha: 0.65,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            else ...[
+              const Divider(height: 1),
+              for (var i = 0; i < tracks.length; i++)
+                ListTile(
+                  dense: true,
+                  leading: Text('${i + 1}', style: theme.textTheme.bodySmall),
+                  title: Text(
+                    tracks[i].name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  subtitle: Text(
+                    tracks[i].albumName ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: IconButton(
+                    tooltip: S.current.delete,
+                    icon: const Icon(Icons.close, size: 18),
+                    onPressed: () => onRemoveTrack(tracks[i].id),
+                  ),
+                  onTap: () => onTrackTap(tracks, tracks[i]),
+                ),
+            ],
+          ],
+        ),
+      ),
+    );
   }
 }

@@ -318,5 +318,11 @@
   "carSignInArtist": "Open JellyBox to connect to your server or add YouTube URL",
   "downloadsStillAvailable": "Downloads are still available",
   "carOfflineTitle": "JellyBox can't connect to your server",
-  "pleaseEnterYouTubeUrl": "Please enter a YouTube URL"
+  "pleaseEnterYouTubeUrl": "Please enter a YouTube URL",
+  "localMusic": "Local Music",
+  "addLocalFiles": "Add MP3 / Audio Files",
+  "addLocalFolder": "Add Folder",
+  "clearAll": "Clear all",
+  "noLocalFilesYet": "No local audio files added yet",
+  "localMusicHint": "Add MP3, FLAC, M4A, or OGG files from your device or PC."
 }

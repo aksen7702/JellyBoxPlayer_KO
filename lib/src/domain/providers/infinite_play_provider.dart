@@ -77,7 +77,7 @@ class InfinitePlayNotifier extends StateNotifier<Set<String>> {
     final current = playback.songs.elementAtOrNull(
       playback.currentMediaIndex ?? -1,
     );
-    if (current == null || current.isRadioStream || current.isYouTubeTrack) return;
+    if (current == null || current.isRadioStream || current.isYouTubeTrack || current.isLocalAudioFile) return;
 
     final set = playback.album;
     if (set != null && EphemeralPlaylistId.isShuffleAll(set.id)) {

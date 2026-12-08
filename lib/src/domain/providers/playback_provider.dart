@@ -674,7 +674,7 @@ class PlaybackNotifier extends StateNotifier<PlaybackState> {
     required int positionMs,
     bool? isPaused,
   }) {
-    if (song.isRadioStream || song.isYouTubeTrack) return;
+    if (song.isRadioStream || song.isYouTubeTrack || song.isLocalAudioFile) return;
     _startReported = true;
     _report(
       (client) => client.reportPlaybackStarted(
@@ -1042,7 +1042,9 @@ class PlaybackNotifier extends StateNotifier<PlaybackState> {
           .getDownloadedSongPath(song.id);
     }
     final localPath =
-        downloadedPath ?? (target.supportsLocalFiles ? cachedPath : null);
+        (song.isLocalAudioFile ? song.localAudioFilePath : null) ??
+        downloadedPath ??
+        (target.supportsLocalFiles ? cachedPath : null);
 
     if (localPath == null && _ref.read(manualOfflineProvider)) return null;
     if (localPath == null &&
@@ -1061,7 +1063,9 @@ class PlaybackNotifier extends StateNotifier<PlaybackState> {
     var quality = audioSource;
     if (localPath != null) {
       uri = Uri.file(localPath);
-      if (downloadedPath == null) {
+      if (song.isLocalAudioFile) {
+        mimeType = _localAudioMimeType(localPath);
+      } else if (downloadedPath == null) {
         quality = await _cachedQuality(song.id) ?? audioSource;
       }
     } else {
@@ -1142,10 +1146,21 @@ class PlaybackNotifier extends StateNotifier<PlaybackState> {
   }
 
   Uri? _artUri(LibraryItem song, LibraryItem album) {
+    if (song.isLocalAudioFile) return null;
     if (song.isYouTubeTrack && song.youtubeThumbUrl != null) {
       return Uri.tryParse(song.youtubeThumbUrl!);
     }
     return _ref.read(imageServiceProvider).songArtUri(song, album: album);
+  }
+
+  static String _localAudioMimeType(String path) {
+    final lower = path.toLowerCase();
+    if (lower.endsWith('.mp3')) return 'audio/mpeg';
+    if (lower.endsWith('.m4a') || lower.endsWith('.aac')) return 'audio/mp4';
+    if (lower.endsWith('.flac')) return 'audio/flac';
+    if (lower.endsWith('.ogg') || lower.endsWith('.opus')) return 'audio/ogg';
+    if (lower.endsWith('.wav')) return 'audio/wav';
+    return 'audio/mpeg';
   }
 
   Future<void> seek(Duration position) async {

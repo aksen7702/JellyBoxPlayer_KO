@@ -30,6 +30,7 @@ class AutoMediaId {
   static const song = 'song';
   static const youtube = 'youtube';
   static const youtubePlaylist = 'youtube_playlist';
+  static const localMusic = 'local_music';
 
   static const Set<String> _plain = {
     root,
@@ -45,6 +46,7 @@ class AutoMediaId {
     playlists,
     songs,
     youtube,
+    localMusic,
   };
   static const Set<String> _withId = {
     artist,

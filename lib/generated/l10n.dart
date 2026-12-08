@@ -1630,6 +1630,36 @@ class S {
     name: 'pleaseEnterYouTubeUrl',
     desc: '',
   );
+  String get localMusic => Intl.message(
+    'Local Music',
+    name: 'localMusic',
+    desc: '',
+  );
+  String get addLocalFiles => Intl.message(
+    'Add MP3 / Audio Files',
+    name: 'addLocalFiles',
+    desc: '',
+  );
+  String get addLocalFolder => Intl.message(
+    'Add Folder',
+    name: 'addLocalFolder',
+    desc: '',
+  );
+  String get clearAll => Intl.message(
+    'Clear all',
+    name: 'clearAll',
+    desc: '',
+  );
+  String get noLocalFilesYet => Intl.message(
+    'No local audio files added yet',
+    name: 'noLocalFilesYet',
+    desc: '',
+  );
+  String get localMusicHint => Intl.message(
+    'Add MP3, FLAC, M4A, or OGG files from your device or PC.',
+    name: 'localMusicHint',
+    desc: '',
+  );
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

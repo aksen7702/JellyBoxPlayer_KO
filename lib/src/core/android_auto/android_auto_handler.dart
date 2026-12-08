@@ -114,6 +114,7 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
       AutoMediaId.library => _library(),
       AutoMediaId.downloads => _downloads(),
       AutoMediaId.youtube => _youtube(),
+      AutoMediaId.localMusic => _localMusic(),
       AutoMediaId.albums || AutoMediaId.playlists => _setList(parent),
       AutoMediaId.songs => _songList(parent),
       AutoMediaId.artists => _artists(parent),
@@ -323,11 +324,14 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
 
   Future<List<MediaItem>> _root() async {
     final ytEntries = _content.youtubePlaylists();
+    final localEntries = _content.localMusicTracks();
     if (!_content.isSignedIn) {
       return [
         if (ytEntries.isNotEmpty)
           _folder(AutoMediaId.youtube, S.current.youtube, children: _listChildren),
-        if (ytEntries.isEmpty)
+        if (localEntries.isNotEmpty)
+          _folder(AutoMediaId.localMusic, S.current.localMusic, children: _listChildren),
+        if (ytEntries.isEmpty && localEntries.isEmpty)
           MediaItem(
             id: AutoMediaId.signIn,
             title: S.current.signInOnYourPhone,
@@ -341,7 +345,14 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
       _folder(AutoMediaId.downloads, S.current.downloads, children: _gridChildren),
       if (ytEntries.isNotEmpty)
         _folder(AutoMediaId.youtube, S.current.youtube, children: _listChildren),
+      if (localEntries.isNotEmpty)
+        _folder(AutoMediaId.localMusic, S.current.localMusic, children: _listChildren),
     ];
+  }
+
+  Future<List<MediaItem>> _localMusic() async {
+    final entries = _content.localMusicTracks();
+    return _songGroup(null, CarContent.setContext(AutoMediaId.localMusic, 'all'), entries);
   }
 
   Future<List<MediaItem>> _youtube() async {

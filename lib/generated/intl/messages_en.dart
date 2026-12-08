@@ -336,5 +336,11 @@ class MessageLookup extends MessageLookupByLibrary {
     'downloadsStillAvailable': MessageLookupByLibrary.simpleMessage('Downloads are still available'),
     'carOfflineTitle': MessageLookupByLibrary.simpleMessage('JellyBox can\'t connect to your server'),
     'pleaseEnterYouTubeUrl': MessageLookupByLibrary.simpleMessage('Please enter a YouTube URL'),
+    'localMusic': MessageLookupByLibrary.simpleMessage('Local Music'),
+    'addLocalFiles': MessageLookupByLibrary.simpleMessage('Add MP3 / Audio Files'),
+    'addLocalFolder': MessageLookupByLibrary.simpleMessage('Add Folder'),
+    'clearAll': MessageLookupByLibrary.simpleMessage('Clear all'),
+    'noLocalFilesYet': MessageLookupByLibrary.simpleMessage('No local audio files added yet'),
+    'localMusicHint': MessageLookupByLibrary.simpleMessage('Add MP3, FLAC, M4A, or OGG files from your device or PC.'),
   };
 }

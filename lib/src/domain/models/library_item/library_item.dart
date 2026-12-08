@@ -69,6 +69,11 @@ abstract class LibraryItem with _$LibraryItem {
 
   String? get youtubeThumbUrl => externalIds['youtubeThumbUrl'];
 
+  bool get isLocalAudioFile =>
+      id.startsWith('local:') || externalIds.containsKey('localFilePath');
+
+  String? get localAudioFilePath => externalIds['localFilePath'] ?? path;
+
   List<ArtistRef> get effectiveArtists =>
       artists.isNotEmpty ? artists : albumArtists;
 

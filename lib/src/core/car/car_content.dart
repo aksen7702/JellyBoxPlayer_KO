@@ -20,6 +20,7 @@ import 'package:jplayer/src/domain/providers/set_playback_provider.dart';
 import 'package:jplayer/src/domain/providers/smart_playlists_provider.dart';
 import 'package:jplayer/src/domain/providers/todays_playlists_provider.dart';
 import 'package:jplayer/src/domain/providers/user_playlists_provider.dart';
+import 'package:jplayer/src/domain/providers/local_music_provider.dart';
 import 'package:jplayer/src/domain/providers/youtube_provider.dart';
 import 'package:jplayer/src/providers/auth_provider.dart';
 import 'package:jplayer/src/providers/connectivity_provider.dart';
@@ -92,6 +93,7 @@ class CarContent {
         _notifyChanged();
       })
       ..listen(youtubePlaylistsProvider, (previous, next) => _notifyChanged())
+      ..listen(localMusicProvider, (previous, next) => _notifyChanged())
       ..listen(currentLibraryProvider, (previous, next) => _notifyChanged())
       ..listen(carFilterProvider, (previous, next) => _notifyChanged())
       ..listen(isOfflineProvider, (previous, next) => _notifyChanged())
@@ -439,6 +441,23 @@ class CarContent {
       );
     }
     return entries;
+  }
+
+  List<CarEntry> localMusicTracks() {
+    final tracks = _ref.read(localMusicProvider);
+    if (tracks.isEmpty) return const [];
+    _songLists[setContext('local_music', 'all')] = tracks;
+    for (final track in tracks) {
+      _items[track.id] = track;
+    }
+    return [
+      for (final track in tracks)
+        CarEntry(
+          item: track,
+          title: track.name,
+          subtitle: track.albumName ?? '',
+        ),
+    ];
   }
 
   Future<void> play(String type, String id, {String? songContext}) async {

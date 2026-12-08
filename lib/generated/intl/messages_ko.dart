@@ -336,5 +336,11 @@ class MessageLookup extends MessageLookupByLibrary {
     'downloadsStillAvailable': MessageLookupByLibrary.simpleMessage('다운로드한 곡은 계속 재생할 수 있습니다'),
     'carOfflineTitle': MessageLookupByLibrary.simpleMessage('JellyBox가 서버에 연결할 수 없습니다'),
     'pleaseEnterYouTubeUrl': MessageLookupByLibrary.simpleMessage('유튜브 URL을 입력하세요'),
+    'localMusic': MessageLookupByLibrary.simpleMessage('로컬 음악 (MP3 등)'),
+    'addLocalFiles': MessageLookupByLibrary.simpleMessage('MP3 / 오디오 파일 추가'),
+    'addLocalFolder': MessageLookupByLibrary.simpleMessage('폴더 추가'),
+    'clearAll': MessageLookupByLibrary.simpleMessage('전체 비우기'),
+    'noLocalFilesYet': MessageLookupByLibrary.simpleMessage('추가된 로컬 음악 파일이 없습니다'),
+    'localMusicHint': MessageLookupByLibrary.simpleMessage('PC나 휴대폰에 저장된 MP3, FLAC, M4A, OGG 파일을 추가하세요.'),
   };
 }
